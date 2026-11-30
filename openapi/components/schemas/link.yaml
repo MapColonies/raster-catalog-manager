@@ -1,0 +1,80 @@
+Link:
+  type: object
+  additionalProperties: false
+  description: A service or document URL of a layer
+  required:
+    - id
+    - layerId
+    - linkType
+    - url
+    - description
+  properties:
+    id:
+      $ref: './fields.yaml#/LinkId'
+    layerId:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    linkType:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
+    url:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
+    description:
+      $ref: './fields.yaml#/LinkDescriptionNullable'
+LinkCreate:
+  type: object
+  additionalProperties: false
+  description: URLs are unique within a layer.
+  required:
+    - layerId
+    - linkType
+    - url
+  properties:
+    layerId:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    linkType:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
+    url:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
+    description:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+LinkList:
+  type: object
+  additionalProperties: false
+  required:
+    - items
+    - numberReturned
+    - links
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Link'
+    numberReturned:
+      $ref: './api.yaml#/NumberReturned'
+    links:
+      $ref: './api.yaml#/PageLinks'
+LinkPatch:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  description: URLs are unique within a layer.
+  properties:
+    linkType:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
+    url:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
+    description:
+      $ref: './fields.yaml#/LinkDescriptionNullable'
+RecordLinkCreate:
+  type: object
+  additionalProperties: false
+  description: A link of a new record. URLs are unique within a record.
+  required:
+    - linkType
+    - url
+  properties:
+    linkType:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
+    url:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
+    description:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
