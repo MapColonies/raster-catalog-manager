@@ -57,6 +57,7 @@
     "@map-colonies/mc-model-types": "^19.2.1",
     "@map-colonies/openapi-express-viewer": "^5.0.0",
     "@map-colonies/prometheus": "^1.0.0",
+    "@map-colonies/raster-shared": "https://ghatmpstorage.blob.core.windows.net/npm-packages/raster-shared-23d9c46ede085021733d361e39de582427e284fd.tgz",
     "@map-colonies/read-pkg": "0.0.1",
     "@map-colonies/schemas": "^1.18.0",
     "@map-colonies/telemetry": "7.0.1",
