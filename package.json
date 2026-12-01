@@ -1,7 +1,7 @@
 {
   "name": "raster-catalog-manager",
   "version": "7.4.0",
-  "description": "Service for inserting records into raster-catalog-manager",
+  "description": "Catalog service for managing raster layers",
   "main": "./src/index.ts",
   "scripts": {
     "test:unit": "jest --config=./tests/configurations/unit/jest.config.js",
