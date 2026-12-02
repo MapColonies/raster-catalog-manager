@@ -1,0 +1,155 @@
+# --- records ---
+Record:
+  description: OK
+  content:
+    application/geo+json:
+      schema:
+        $ref: './schemas/record.yaml#/Record'
+RecordCollection:
+  description: OK
+  content:
+    application/geo+json:
+      schema:
+        $ref: './schemas/record.yaml#/RecordCollection'
+RecordCreated:
+  description: Created
+  headers:
+    Location:
+      $ref: './headers.yaml#/Location'
+  content:
+    application/geo+json:
+      schema:
+        $ref: './schemas/record.yaml#/Record'
+# --- layers ---
+Layer:
+  description: OK
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/layer.yaml#/Layer'
+LayerCreated:
+  description: Created
+  headers:
+    Location:
+      $ref: './headers.yaml#/Location'
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/layer.yaml#/Layer'
+LayerList:
+  description: OK
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/layer.yaml#/LayerList'
+# --- revisions ---
+Revision:
+  description: OK
+  content:
+    application/geo+json:
+      schema:
+        $ref: './schemas/revision.yaml#/Revision'
+RevisionCollection:
+  description: OK
+  content:
+    application/geo+json:
+      schema:
+        $ref: './schemas/revision.yaml#/RevisionCollection'
+RevisionCreated:
+  description: Created
+  headers:
+    Location:
+      $ref: './headers.yaml#/Location'
+  content:
+    application/geo+json:
+      schema:
+        $ref: './schemas/revision.yaml#/Revision'
+# --- tilesets ---
+Tileset:
+  description: OK
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/tileset.yaml#/Tileset'
+TilesetCreated:
+  description: Created
+  headers:
+    Location:
+      $ref: './headers.yaml#/Location'
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/tileset.yaml#/Tileset'
+TilesetList:
+  description: OK
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/tileset.yaml#/TilesetList'
+# --- links ---
+Link:
+  description: OK
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/link.yaml#/Link'
+LinkCreated:
+  description: Created
+  headers:
+    Location:
+      $ref: './headers.yaml#/Location'
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/link.yaml#/Link'
+LinkList:
+  description: OK
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/link.yaml#/LinkList'
+# --- standard ---
+BadRequest:
+  description: Bad Request
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'
+Conflict:
+  description: Conflict
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'
+InternalServerError:
+  description: Internal Server Error
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'
+NoContent:
+  description: No Content
+NotFound:
+  description: Not Found
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'
+PayloadTooLarge:
+  description: Payload Too Large
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'
+UnprocessableEntity:
+  description: Unprocessable Entity
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'
+UnsupportedMediaType:
+  description: Unsupported Media Type
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/api.yaml#/ErrorMessage'

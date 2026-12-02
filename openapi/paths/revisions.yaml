@@ -1,0 +1,119 @@
+revisions:
+  get:
+    operationId: listRevisions
+    summary: List revisions
+    description: >-
+      Sorted by ingestion cycle and version, newest first.
+    tags:
+      - revisions
+    parameters:
+      - $ref: '../components/parameters.yaml#/LayerIdQuery'
+      - $ref: '../components/parameters.yaml#/ProductVersionMajorQuery'
+      - $ref: '../components/parameters.yaml#/ProductVersionMinorQuery'
+      - $ref: '../components/parameters.yaml#/RevisionStateQuery'
+      - $ref: '../components/parameters.yaml#/IngestionCycleQuery'
+      - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/Cursor'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/RevisionCollection'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  post:
+    operationId: createRevision
+    summary: Create a revision
+    description: >-
+      Creates a revision and makes it the layer's current revision. A deleted layer can't get new revisions.
+    tags:
+      - revisions
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/revision.yaml#/RevisionCreate'
+    responses:
+      '201':
+        $ref: '../components/responses.yaml#/RevisionCreated'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+revision:
+  parameters:
+    - $ref: '../components/parameters.yaml#/RevisionIdPath'
+  get:
+    operationId: getRevision
+    summary: Get a revision
+    tags:
+      - revisions
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Revision'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  patch:
+    operationId: updateRevision
+    summary: Update a revision
+    description: >-
+      Edits the revision in place, without creating a new revision. Revisions of a deleted layer can't be changed or removed.
+    tags:
+      - revisions
+    requestBody:
+      required: true
+      content:
+        application/merge-patch+json:
+          schema:
+            $ref: '../components/schemas/revision.yaml#/RevisionPatch'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Revision'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  delete:
+    operationId: deleteRevision
+    summary: Delete a revision
+    description: >-
+      Permanently removes the revision. A layer's current revision, the revision it can roll back to, and a revision a
+      tileset is valid from can't be removed. Revisions of a deleted layer can't be changed or removed.
+    tags:
+      - revisions
+    responses:
+      '204':
+        $ref: '../components/responses.yaml#/NoContent'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'

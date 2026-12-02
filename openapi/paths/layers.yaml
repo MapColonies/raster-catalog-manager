@@ -1,0 +1,104 @@
+layers:
+  get:
+    operationId: listLayers
+    summary: List layers
+    tags:
+      - layers
+    parameters:
+      - $ref: '../components/parameters.yaml#/ProductIdQuery'
+      - $ref: '../components/parameters.yaml#/ProductTypeQuery'
+      - $ref: '../components/parameters.yaml#/ProductStatusQuery'
+      - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/Cursor'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/LayerList'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  post:
+    operationId: createLayer
+    summary: Create a layer
+    tags:
+      - layers
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/layer.yaml#/LayerCreate'
+    responses:
+      '201':
+        $ref: '../components/responses.yaml#/LayerCreated'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+layer:
+  parameters:
+    - $ref: '../components/parameters.yaml#/LayerIdPath'
+  get:
+    operationId: getLayer
+    summary: Get a layer
+    tags:
+      - layers
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Layer'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  patch:
+    operationId: updateLayer
+    summary: Update a layer
+    description: >-
+      A deleted layer can't be changed.
+    tags:
+      - layers
+    requestBody:
+      required: true
+      content:
+        application/merge-patch+json:
+          schema:
+            $ref: '../components/schemas/layer.yaml#/LayerPatch'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Layer'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  delete:
+    operationId: deleteLayer
+    summary: Delete a layer
+    description: >-
+      Permanently removes the layer with its revisions, tilesets and links.
+    tags:
+      - layers
+    responses:
+      '204':
+        $ref: '../components/responses.yaml#/NoContent'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
