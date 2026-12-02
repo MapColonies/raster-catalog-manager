@@ -106,7 +106,7 @@ RevisionState:
     - REVERTED
     - DELETED
   description: >-
-    Revision's state, set by the service. `ACTIVE`: the layer's current revision. `SUPERSEDED`: replaced by a later revision. `REVERTED`: undone by a rollback. `DELETED`: the layer's current revision when the layer was deleted.
+    Revision's state, set by the service. `ACTIVE`: the layer's current revision. `SUPERSEDED`: replaced by a later revision. `REVERTED`: undone by a rollback. `DELETED`: deleted when it was current.
 S3StorageParams:
   type: object
   additionalProperties: false

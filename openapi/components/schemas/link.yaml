@@ -22,7 +22,7 @@ Link:
 LinkCreate:
   type: object
   additionalProperties: false
-  description: URLs are unique within a layer.
+  description: URLs are unique within a layer, and a layer has at most one link of each type.
   required:
     - layerId
     - linkType
@@ -56,7 +56,7 @@ LinkPatch:
   type: object
   additionalProperties: false
   minProperties: 1
-  description: URLs are unique within a layer.
+  description: URLs are unique within a layer, and a layer has at most one link of each type.
   properties:
     linkType:
       $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
@@ -67,7 +67,7 @@ LinkPatch:
 RecordLinkCreate:
   type: object
   additionalProperties: false
-  description: A link of a new record. URLs are unique within a record.
+  description: A link of a new record. URLs are unique within a record, and a record has at most one link of each type.
   required:
     - linkType
     - url
