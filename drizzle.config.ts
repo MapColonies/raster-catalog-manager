@@ -6,6 +6,6 @@ export default defineConfig({
   out: './src/db/migrations',
   breakpoints: false,
   migrations: {
-    schema: 'RasterCatalogManager',
+    schema: 'raster_catalog',
   },
 });

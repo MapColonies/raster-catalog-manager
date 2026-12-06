@@ -16,4 +16,4 @@ export const SERVICES = {
 } satisfies Record<string, symbol>;
 /* eslint-enable @typescript-eslint/naming-convention */
 
-export const DB_SCHEMA = 'RasterCatalogManager';
+export const DB_SCHEMA = 'raster_catalog';

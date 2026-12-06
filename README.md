@@ -35,7 +35,7 @@ the service can be configured with the following environment variables
 `DB_SSL_CERT` - path for ssl public certificate (required if database ssl connection is enabled)
 
 ## Database migrations
-Migrations are managed with [Drizzle](https://orm.drizzle.team) and live in `src/db/migrations`, one folder per migration. Applied migrations are recorded in `"RasterCatalogManager"."__drizzle_migrations"`.
+Migrations are managed with [Drizzle](https://orm.drizzle.team) and live in `src/db/migrations`, one folder per migration. Applied migrations are recorded in `"raster_catalog"."__drizzle_migrations"`.
 
 Migrations are **not** applied by the service. They are applied manually by running the service image with the migrations entrypoint (`migrate.js`), which applies every pending migration in a single transaction and exits. For example:
 ```
