@@ -81,8 +81,8 @@ record:
     summary: Update a record
     description: >-
       Changes to revision fields create a revision with the next minor version, which becomes the current revision.
-      Changes to `productStatus` alone, or values equal to the current ones, do not create a revision. A deleted layer
-      can't be changed.
+      It keeps the current revision's `ingestionDateUTC`. Changes to `productStatus` alone, or values equal to the
+      current ones, do not create a revision. A deleted layer can't be changed.
     tags:
       - records
     requestBody:
@@ -113,7 +113,7 @@ record:
     summary: Delete a record
     description: >-
       Marks the layer as deleted. It stays readable and searchable, can't be changed, and can be ingested again with
-      `POST /records`.
+      `POST /records`. A published layer can't be deleted.
     tags:
       - records
     responses:

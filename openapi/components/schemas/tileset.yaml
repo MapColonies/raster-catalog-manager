@@ -147,7 +147,7 @@ TilesetCreate:
   type: object
   additionalProperties: false
   description: >-
-    A new tileset, used from `sinceRevisionId` on (default: the layer's current revision) until a tileset of the same storage provider replaces it. This includes later revisions without a tileset of that storage provider. A revision has at most one tileset per storage provider, and at most one without storage.
+    A new tileset, used from `sinceRevisionId` on (default: the layer's current revision) until a tileset of the same storage provider replaces it. This includes later revisions without a tileset of that storage provider. A revision has at most one tileset per storage provider, and at most one without storage. A display path can't be used by another layer.
   required:
     - layerId
     - displayPath
@@ -173,7 +173,7 @@ TilesetPatch:
   additionalProperties: false
   minProperties: 1
   description: >-
-    `storage.storageProvider` and `sinceRevisionId` are immutable, and storage can't be added to a tileset without storage. `storage.storageParams` holds parameters of the tileset's storage provider only, and merges into the current values. A tileset used by several revisions changes for all of them.
+    `storage.storageProvider` and `sinceRevisionId` are immutable, and storage can't be added to a tileset without storage. `storage.storageParams` holds parameters of the tileset's storage provider only, and merges into the current values. A tileset used by several revisions changes for all of them. A display path can't be used by another layer.
   properties:
     storage:
       $ref: '#/TilesetStoragePatch'
@@ -207,7 +207,7 @@ RecordTilesetCreate:
   type: object
   additionalProperties: false
   description: >-
-    A tileset of a new record. Storage providers are unique within a record, and at most one tileset has no storage.
+    A tileset of a new record. Storage providers are unique within a record, and at most one tileset has no storage. A display path can't be used by another layer.
   required:
     - displayPath
     - tileMimeFormat

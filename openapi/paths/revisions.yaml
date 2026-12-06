@@ -102,8 +102,9 @@ revision:
     operationId: deleteRevision
     summary: Delete a revision
     description: >-
-      Permanently removes the revision. A layer's current revision, the revision it can roll back to, and a revision a
-      tileset is valid from can't be removed. Revisions of a deleted layer can't be changed or removed.
+      Permanently removes the revision. A layer's current revision, the revision it can roll back to, the first
+      revision of its current ingestion cycle, and a revision a tileset is valid from can't be removed. Revisions of a
+      deleted layer can't be changed or removed.
     tags:
       - revisions
     responses:
