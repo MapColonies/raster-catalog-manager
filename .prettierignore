@@ -12,5 +12,4 @@ node_modules
 *.html
 coverage
 helm
-src/DAL/entity/generated.ts
 src/db/migrations

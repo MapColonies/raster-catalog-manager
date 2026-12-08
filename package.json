@@ -14,8 +14,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "tsc --noEmit && npm run test:unit && npm run test:integration",
-    "prebuild": "npm run clean",
-    "build": "tsc --project tsconfig.build.json && npm run bundleOpenApi && tsc-alias -p tsconfig.build.json && npm run assets:copy",
+    "prebuild": "npm run clean && npm run bundleOpenApi && npm run generate:openapi-types",
+    "build": "tsc --project tsconfig.build.json && tsc-alias -p tsconfig.build.json && npm run assets:copy",
     "start": "npm run build && cd dist && node --import ./instrumentation.mjs ./index.js",
     "start:dev": "npm run build && cd dist && cross-env CONFIG_OFFLINE_MODE=true node --enable-source-maps --import ./instrumentation.mjs ./index.js",
     "migration:create": "drizzle-kit generate --custom --name",
@@ -29,7 +29,8 @@
     "bundleOpenApi": "openapi bundle --output ./bundledApi.yaml --ext yaml ./openapi3.yaml",
     "prebundleOpenApi": "npm run copySchema",
     "postbundleOpenApi": "rimraf Schema",
-    "prepare": "node .husky/install.mjs"
+    "prepare": "node .husky/install.mjs",
+    "generate:openapi-types": "openapi-generators generate types ./bundledApi.yaml ./src/openapi.d.ts --format --add-typed-request-handler"
   },
   "directories": {
     "test": "tests"
@@ -67,6 +68,8 @@
     "@map-colonies/commitlint-config": "^2.0.1",
     "@map-colonies/eslint-config": "^9.0.0",
     "@map-colonies/eslint-plugin": "^1.0.0",
+    "@map-colonies/openapi-express-types": "^0.2.0",
+    "@map-colonies/openapi-generators": "^0.2.0",
     "@map-colonies/prettier-config": "^1.0.0",
     "@map-colonies/tsconfig": "^2.0.0",
     "@redocly/cli": "^2.40.0",
