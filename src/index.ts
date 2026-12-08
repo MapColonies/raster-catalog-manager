@@ -5,13 +5,12 @@ import { createTerminus } from '@godaddy/terminus';
 import { healthCheck } from '@map-colonies/drizzle-utils';
 import type { Logger } from '@map-colonies/js-logger';
 import type { Pool } from 'pg';
-import { container } from 'tsyringe';
 import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
 import { getApp } from './app';
 import type { ConfigType } from './common/config';
 
 async function main(): Promise<void> {
-  const app = await getApp();
+  const [app, container] = await getApp();
 
   const logger = container.resolve<Logger>(SERVICES.LOGGER);
   const config = container.resolve<ConfigType>(SERVICES.CONFIG);
