@@ -1,5 +1,5 @@
 import { type ConfigInstance, config } from '@map-colonies/config';
-import { commonBoilerplateV3, type commonBoilerplateV3Type } from '@map-colonies/schemas';
+import { commonBoilerplateV3, type commonBoilerplateV3Type, type commonDbFullV3Type } from '@map-colonies/schemas';
 
 // Choose here the type of the config instance and import this type from the entire application
 type ConfigType = ConfigInstance<commonBoilerplateV3Type>;
@@ -25,5 +25,9 @@ function getConfig(): ConfigType {
   return configInstance;
 }
 
-export { getConfig, initConfig };
+function getDbConfig(): commonDbFullV3Type {
+  return getConfig().get('db') as commonDbFullV3Type; // TODO: remove this cast after a schema with `db` is added to @map-colonies/schemas
+}
+
+export { getConfig, getDbConfig, initConfig };
 export type { ConfigType };

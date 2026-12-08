@@ -6,7 +6,8 @@ import { Registry } from 'prom-client';
 import { SERVICES, SERVICE_NAME } from './common/constants';
 import { getTracing } from './common/tracing';
 import { InjectionObject, registerDependencies } from './common/dependencyRegistration';
-import { getConfig } from './common/config';
+import { getConfig, getDbConfig } from './common/config';
+import { createDrizzle, createPool } from './db/createDrizzle';
 
 export interface RegisterOptions {
   override?: InjectionObject<unknown>[];
@@ -22,17 +23,20 @@ export const registerExternalValues = async (options?: RegisterOptions): Promise
 
   const tracer = trace.getTracer(SERVICE_NAME);
   const metricsRegistry = new Registry();
+  const pool = await createPool(getDbConfig(), logger);
 
   const dependencies: InjectionObject<unknown>[] = [
     { token: SERVICES.CONFIG, provider: { useValue: configInstance } },
     { token: SERVICES.LOGGER, provider: { useValue: logger } },
     { token: SERVICES.TRACER, provider: { useValue: tracer } },
     { token: SERVICES.METRICS, provider: { useValue: metricsRegistry } },
+    { token: SERVICES.PG_POOL, provider: { useValue: pool } },
+    { token: SERVICES.DB, provider: { useValue: createDrizzle(pool) } },
     {
       token: 'onSignal',
       provider: {
         useValue: async (): Promise<void> => {
-          await Promise.all([getTracing().stop()]);
+          await Promise.all([getTracing().stop(), pool.end()]);
         },
       },
     },

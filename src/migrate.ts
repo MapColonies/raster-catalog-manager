@@ -2,12 +2,12 @@
 // It is not part of the service runtime; it is run manually from the service image with the command overridden (see README).
 import { createConnectionOptions, runMigrations } from '@map-colonies/drizzle-utils';
 import { jsLogger } from '@map-colonies/js-logger';
-import type { commonDbFullV1Type, commonDbFullV3Type } from '@map-colonies/schemas';
+import type { commonDbFullV1Type } from '@map-colonies/schemas';
 import { getOtelMixin } from '@map-colonies/tracing-utils';
 import type { Logger } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Client } from 'pg';
-import { getConfig, initConfig } from './common/config';
+import { getConfig, getDbConfig, initConfig } from './common/config';
 import { DB_SCHEMA, SERVICE_NAME } from './common/constants';
 
 async function main(): Promise<void> {
@@ -16,7 +16,7 @@ async function main(): Promise<void> {
   const loggerConfig = configInstance.get('telemetry.logger');
 
   const logger = await jsLogger({ ...loggerConfig, mixin: getOtelMixin() });
-  const dbConfig = configInstance.get('db') as commonDbFullV3Type; // TODO: remove this cast after added schemas in @map-coloneis/schemas
+  const dbConfig = getDbConfig();
 
   logger.info({ msg: 'applying migrations', database: dbConfig.database, host: dbConfig.host });
   let client: Client | undefined;

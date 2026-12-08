@@ -13,6 +13,8 @@ export const SERVICES = {
   TRACER: Symbol('Tracer'),
   METRICS: Symbol('Metrics'),
   METER: Symbol('Meter'),
+  PG_POOL: Symbol('PgPool'),
+  DB: Symbol('Db'),
 } satisfies Record<string, symbol>;
 /* eslint-enable @typescript-eslint/naming-convention */
 

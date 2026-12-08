@@ -2,7 +2,9 @@
 import 'reflect-metadata';
 import { createServer } from 'http';
 import { createTerminus } from '@godaddy/terminus';
+import { healthCheck } from '@map-colonies/drizzle-utils';
 import type { Logger } from '@map-colonies/js-logger';
+import type { Pool } from 'pg';
 import { container } from 'tsyringe';
 import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
 import { getApp } from './app';
@@ -16,13 +18,17 @@ async function main(): Promise<void> {
   const serverConfig = config.get('server');
   const port: number = serverConfig.port || DEFAULT_SERVER_PORT;
 
-  const stubHealthcheck = async (): Promise<void> => Promise.resolve();
+  const pool = container.resolve<Pool>(SERVICES.PG_POOL);
 
-  const server = createTerminus(createServer(app), { healthChecks: { '/liveness': stubHealthcheck }, onSignal: container.resolve('onSignal') });
+  const server = createTerminus(createServer(app), { healthChecks: { '/liveness': healthCheck(pool) }, onSignal: container.resolve('onSignal') });
 
   server.listen(port, () => {
     logger.info(`app started on port ${port}`);
   });
 }
 
-void main();
+main().catch((error: unknown) => {
+  console.error('failed initializing the server');
+  console.error(error);
+  process.exit(1);
+});
