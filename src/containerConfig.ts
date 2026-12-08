@@ -1,11 +1,12 @@
 import { getOtelMixin } from '@map-colonies/tracing-utils';
 import { trace } from '@opentelemetry/api';
-import { DependencyContainer } from 'tsyringe/dist/typings/types';
+import type { DependencyContainer } from 'tsyringe/dist/typings/types';
 import { jsLogger } from '@map-colonies/js-logger';
 import { Registry } from 'prom-client';
 import { SERVICES, SERVICE_NAME } from './common/constants';
 import { getTracing } from './common/tracing';
-import { InjectionObject, registerDependencies } from './common/dependencyRegistration';
+import type { InjectionObject } from './common/dependencyRegistration';
+import { registerDependencies } from './common/dependencyRegistration';
 import { getConfig, getDbConfig } from './common/config';
 import { createDrizzle, createPool } from './db/createDrizzle';
 

@@ -1,5 +1,6 @@
-import { Application } from 'express';
-import { registerExternalValues, RegisterOptions } from './containerConfig';
+import type { Application } from 'express';
+import type { RegisterOptions } from './containerConfig';
+import { registerExternalValues } from './containerConfig';
 import { ServerBuilder } from './serverBuilder';
 
 async function getApp(registerOptions?: RegisterOptions): Promise<Application> {

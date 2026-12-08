@@ -1,6 +1,6 @@
 // this import must be called before the first import of tsyring
 import 'reflect-metadata';
-import { createServer } from 'http';
+import { createServer } from 'node:http';
 import { createTerminus } from '@godaddy/terminus';
 import { healthCheck } from '@map-colonies/drizzle-utils';
 import type { Logger } from '@map-colonies/js-logger';
@@ -8,7 +8,7 @@ import type { Pool } from 'pg';
 import { container } from 'tsyringe';
 import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
 import { getApp } from './app';
-import { ConfigType } from './common/config';
+import type { ConfigType } from './common/config';
 
 async function main(): Promise<void> {
   const app = await getApp();
