@@ -2,7 +2,6 @@
 
 A manager service that exposes CUD (Create, Update and Delete) operations into catalog database. 
 this service will manage the raster profiles (Best Mosaic. Discrete, etc.)
-The Orm DB schema will be generated from @mc-models
 
 
 ## Environment Variables
@@ -46,7 +45,7 @@ For an ssl connection, mount the certificates and set `DB_SSL_ENABLE=true`, `DB_
 The db user must be able to run the migration DDL and needs `CREATE` on the database (the migrator issues `CREATE SCHEMA IF NOT EXISTS` for its own table's schema).
 
 > [!NOTE]  
-> In previous versions, v7.x and before, the files under `src/DAL/migration` were the legacy hand-applied migration scripts. The first Drizzle migration in v8.x, `initial_schema`, is ported from `fullSchema.sql`. It creates the schema on first deployments and is safe to apply on existing ones.
+> In previous versions, v7.x and before, the files under `src/DAL/migration` were the legacy hand-applied migration scripts. v8.x keeps its tables in its own schema, `raster_catalog`, and leaves the v7 `"RasterCatalogManager"` schema untouched.
 
 From a checkout, `npm run migrate` builds the project and applies the migrations using the local config.
 
@@ -56,4 +55,11 @@ From a checkout, `npm run migrate` builds the project and applies the migrations
 # Notes
 The Discovery (Read) operations by consumers will be against csw protocol of our pyCsw catalog - NOT this service
 
-run ```npm run release -- --release-as <version>``` to prevent double bumping and follow release instructions.
+## Tests
+Tests run on [Vitest](https://vitest.dev). The integration tests need Docker: a global setup starts a PostGIS container with [Testcontainers](https://testcontainers.com) and applies the migrations before the tests run.
+
+- `npm test` type-checks and runs all tests with coverage.
+- `npm run test:unit` and `npm run test:integration` run one project without coverage.
+
+`POSTGIS_IMAGE` selects the database image (default `postgis/postgis:15-3.3`; CI runs `postgis/postgis:14-3.3` and `postgis/postgis:15-3.3`).
+To test against an existing database instead, set `USE_EXTERNAL_DB=true` and the `DB_*` variables above.
