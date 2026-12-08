@@ -7,7 +7,6 @@ helm/chart.lock
 local
 #generated files
 bundledApi.yaml
-src/DAL/entity/generated.ts
 Schema
 
 # Logs

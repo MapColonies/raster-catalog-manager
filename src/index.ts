@@ -6,7 +6,6 @@ import type { Logger } from '@map-colonies/js-logger';
 import { container } from 'tsyringe';
 import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
 import { getApp } from './app';
-import { ConnectionManager } from './DAL/connectionManager';
 import { ConfigType } from './common/config';
 
 async function main(): Promise<void> {
@@ -19,16 +18,7 @@ async function main(): Promise<void> {
 
   const stubHealthcheck = async (): Promise<void> => Promise.resolve();
 
-  const server = createTerminus(createServer(app), { healthChecks: { '/liveness': stubHealthcheck, onSignal: container.resolve('onSignal') } });
-  const dbConnectionManager = container.resolve(ConnectionManager);
-  dbConnectionManager
-    .init()
-    .then(() => logger.info('Establish success connection to db'))
-    .catch((error) => {
-      const connErr = `Failed on db connection with error: ${(error as Error).message}`;
-      logger.error(connErr);
-      throw Error(connErr);
-    });
+  const server = createTerminus(createServer(app), { healthChecks: { '/liveness': stubHealthcheck }, onSignal: container.resolve('onSignal') });
 
   server.listen(port, () => {
     logger.info(`app started on port ${port}`);

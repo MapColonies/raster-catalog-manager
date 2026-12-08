@@ -32,31 +32,6 @@
       }
     }
   },
-  "typeOrm": {
-    "type": "postgres",
-    "host": "",
-    "port": 5432,
-    "username": "",
-    "password": "",
-    "enableSslAuth": false,
-    "sslPaths": {
-      "ca": "",
-      "key": "",
-      "cert": ""
-    },
-    "database": "raster",
-    "schema": "public",
-    "synchronize": false,
-    "logging": false,
-    "entities": ["**/DAL/entity/**/*.js"],
-    "migrations": ["**/DAL/migration/**/*.js", "**/DAL/migration/**/*.ts"],
-    "subscribers": ["**/DAL/subscriber/**/*.js"],
-    "cli": {
-      "entitiesDir": "src/DAL/entity",
-      "migrationsDir": "src/DAL/migration",
-      "subscribersDir": "src/DAL/subscriber"
-    }
-  },
   "db": {
     "host": "",
     "port": 5432,

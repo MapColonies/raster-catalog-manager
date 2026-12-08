@@ -1,4 +1,4 @@
-import express, { Router } from 'express';
+import express from 'express';
 import bodyParser from 'body-parser';
 import compression from 'compression';
 import { OpenapiViewerRouter, OpenapiRouterConfig } from '@map-colonies/openapi-express-viewer';
@@ -11,7 +11,6 @@ import { httpLogger } from '@map-colonies/express-access-log-middleware';
 import { collectMetricsExpressMiddleware } from '@map-colonies/prometheus';
 import type { ConfigType } from '@common/config';
 import { SERVICES } from './common/constants';
-import { RECORD_ROUTER_SYMBOL } from './records/routes/recordRouter';
 
 @injectable()
 export class ServerBuilder {
@@ -20,8 +19,7 @@ export class ServerBuilder {
   public constructor(
     @inject(SERVICES.CONFIG) private readonly config: ConfigType,
     @inject(SERVICES.LOGGER) private readonly logger: Logger,
-    @inject(SERVICES.METRICS) private readonly metricsRegistry: Registry,
-    @inject(RECORD_ROUTER_SYMBOL) private readonly recordRouter: Router
+    @inject(SERVICES.METRICS) private readonly metricsRegistry: Registry
   ) {
     this.serverInstance = express();
   }
@@ -44,7 +42,6 @@ export class ServerBuilder {
   }
 
   private buildRoutes(): void {
-    this.serverInstance.use('/records', this.recordRouter);
     this.buildDocsRoutes();
   }
 

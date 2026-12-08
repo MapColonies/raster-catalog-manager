@@ -8,15 +8,14 @@
     "test:integration": "jest --config=./tests/configurations/integration/jest.config.js",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "prelint:fix": "npm run format:fix && npm run generate-record-entity",
-    "prelint": "npm run format && npm run generate-record-entity",
+    "prelint:fix": "npm run format:fix",
+    "prelint": "npm run format",
     "lint:openapi": "redocly lint bundledApi.yaml",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "release": "standard-version",
-    "pretest": "npm run generate-record-entity",
     "test": "tsc --noEmit && npm run test:unit && npm run test:integration",
-    "prebuild": "npm run clean && npm run generate-record-entity",
+    "prebuild": "npm run clean",
     "build": "tsc --project tsconfig.build.json && npm run bundleOpenApi && tsc-alias -p tsconfig.build.json && npm run assets:copy",
     "start": "npm run build && cd dist && node --import ./instrumentation.mjs ./index.js",
     "start:dev": "npm run build && cd dist && cross-env CONFIG_OFFLINE_MODE=true node --enable-source-maps --import ./instrumentation.mjs ./index.js",
@@ -25,10 +24,9 @@
     "migrate": "npm run build && cd dist && node ./migrate.js",
     "assets:copy": "copyfiles -f ./config/* ./dist/config && copyfiles -f ./bundledApi.yaml ./dist/ && copyfiles ./package.json dist && copyfiles -u 1 \"./src/db/migrations/**/*.sql\" ./dist",
     "copySchema": "copyfiles -u 5 \"./node_modules/@map-colonies/raster-shared/dist/openapi/**/*.yaml\" ./Schema",
-    "clean": "rimraf dist src/DAL/entity/generated.ts bundledApi.yaml",
+    "clean": "rimraf dist bundledApi.yaml",
     "postinstall": "command -v ./node_modules/.bin/copyfiles > /dev/null && command -v ./node_modules/.bin/openapi > /dev/null && command -v ./node_modules/.bin/rimraf > /dev/null && npm run bundleOpenApi || echo 'skipping postinstall since openapi is not available'",
     "install": "npx husky install",
-    "generate-record-entity": "code-generator -p raster -gt orm -tf src/DAL/entity/generated.ts",
     "pretest:integration": "npm run bundleOpenApi",
     "bundleOpenApi": "openapi bundle --output ./bundledApi.yaml --ext yaml ./openapi3.yaml",
     "prebundleOpenApi": "npm run copySchema",
@@ -58,7 +56,6 @@
     "@map-colonies/error-types": "^1.2.0",
     "@map-colonies/express-access-log-middleware": "^4.0.0",
     "@map-colonies/js-logger": "^5.0.0",
-    "@map-colonies/mc-model-types": "^19.2.1",
     "@map-colonies/openapi-express-viewer": "^5.0.0",
     "@map-colonies/prometheus": "^1.0.0",
     "@map-colonies/raster-shared": "https://ghatmpstorage.blob.core.windows.net/npm-packages/raster-shared-23d9c46ede085021733d361e39de582427e284fd.tgz",
@@ -71,7 +68,6 @@
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/api-metrics": "0.33.0",
     "@swc/jest": "^0.2.39",
-    "@turf/bbox": "^6.5.0",
     "compression": "^1.7.4",
     "cross-env": "^10.1.0",
     "drizzle-orm": "^1.0.0-rc.6",
@@ -84,15 +80,11 @@
     "reflect-metadata": "^0.1.13",
     "swagger-ui-express": "^4.1.6",
     "tsc-alias": "^1.8.16",
-    "tsyringe": "^4.8.0",
-    "typeorm": "^0.2.30",
-    "wellknown": "^0.5.0",
-    "zod": "^3.23.8"
+    "tsyringe": "^4.8.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.4.1",
     "@commitlint/config-conventional": "^20.4.1",
-    "@map-colonies/code-generator": "^1.7.2",
     "@map-colonies/eslint-config": "^7.2.0",
     "@map-colonies/prettier-config": "1.0.0",
     "@map-colonies/standard-version-update-helm-version": "^2.0.1",
@@ -100,7 +92,6 @@
     "@redocly/cli": "^2.16.2",
     "@types/compression": "^1.7.5",
     "@types/express": "^4.17.17",
-    "@types/geojson": "^7946.0.7",
     "@types/hapi__shot": "^4.1.6",
     "@types/jest": "^29.5.2",
     "@types/js-yaml": "^4.0.3",
@@ -108,7 +99,6 @@
     "@types/pg": "^8.23.1",
     "@types/supertest": "^6.0.2",
     "@types/swagger-ui-express": "^4.1.3",
-    "@types/wellknown": "^0.5.1",
     "commitlint": "^17.6.6",
     "copyfiles": "^2.4.1",
     "cz-conventional-changelog": "^3.3.0",
@@ -130,13 +120,5 @@
   },
   "engines": {
     "node": ">=24.0.0"
-  },
-  "overrides": {
-    "@map-colonies/mc-priority-queue": {
-      "@map-colonies/js-logger": "$@map-colonies/js-logger"
-    },
-    "@map-colonies/mc-utils": {
-      "@map-colonies/js-logger": "$@map-colonies/js-logger"
-    }
   }
 }
