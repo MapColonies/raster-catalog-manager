@@ -1,7 +1,7 @@
 {
   "name": "raster-catalog-manager",
   "version": "7.4.0",
-  "description": "Service for inserting records into raster-catalog-manager",
+  "description": "Catalog service for managing raster layers",
   "main": "./src/index.ts",
   "scripts": {
     "test:unit": "jest --config=./tests/configurations/unit/jest.config.js",
@@ -24,7 +24,7 @@
     "migration:check": "drizzle-kit check",
     "migrate": "npm run build && cd dist && node ./migrate.js",
     "assets:copy": "copyfiles -f ./config/* ./dist/config && copyfiles -f ./bundledApi.yaml ./dist/ && copyfiles ./package.json dist && copyfiles -u 1 \"./src/db/migrations/**/*.sql\" ./dist",
-    "copySchema": "copyfiles -u 5 \"./node_modules/@map-colonies/mc-model-types/Schema/yaml/**/*\" ./Schema",
+    "copySchema": "copyfiles -u 5 \"./node_modules/@map-colonies/raster-shared/dist/openapi/**/*.yaml\" ./Schema",
     "clean": "rimraf dist src/DAL/entity/generated.ts bundledApi.yaml",
     "postinstall": "command -v ./node_modules/.bin/copyfiles > /dev/null && command -v ./node_modules/.bin/openapi > /dev/null && command -v ./node_modules/.bin/rimraf > /dev/null && npm run bundleOpenApi || echo 'skipping postinstall since openapi is not available'",
     "install": "npx husky install",
@@ -61,6 +61,7 @@
     "@map-colonies/mc-model-types": "^19.2.1",
     "@map-colonies/openapi-express-viewer": "^5.0.0",
     "@map-colonies/prometheus": "^1.0.0",
+    "@map-colonies/raster-shared": "https://ghatmpstorage.blob.core.windows.net/npm-packages/raster-shared-23d9c46ede085021733d361e39de582427e284fd.tgz",
     "@map-colonies/read-pkg": "0.0.1",
     "@map-colonies/schemas": "^1.18.0",
     "@map-colonies/telemetry": "7.0.1",

@@ -1,0 +1,109 @@
+links:
+  get:
+    operationId: listLinks
+    summary: List links
+    tags:
+      - links
+    parameters:
+      - $ref: '../components/parameters.yaml#/LayerIdQuery'
+      - $ref: '../components/parameters.yaml#/LinkTypeQuery'
+      - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/Cursor'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/LinkList'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  post:
+    operationId: createLink
+    summary: Create a link
+    description: >-
+      A deleted layer's links can't be created, changed or removed.
+    tags:
+      - links
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/link.yaml#/LinkCreate'
+    responses:
+      '201':
+        $ref: '../components/responses.yaml#/LinkCreated'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+link:
+  parameters:
+    - $ref: '../components/parameters.yaml#/LinkIdPath'
+  get:
+    operationId: getLink
+    summary: Get a link
+    tags:
+      - links
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Link'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  patch:
+    operationId: updateLink
+    summary: Update a link
+    description: >-
+      A deleted layer's links can't be created, changed or removed.
+    tags:
+      - links
+    requestBody:
+      required: true
+      content:
+        application/merge-patch+json:
+          schema:
+            $ref: '../components/schemas/link.yaml#/LinkPatch'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Link'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  delete:
+    operationId: deleteLink
+    summary: Delete a link
+    description: >-
+      Permanently removes the link. A deleted layer's links can't be created, changed or removed.
+    tags:
+      - links
+    responses:
+      '204':
+        $ref: '../components/responses.yaml#/NoContent'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
