@@ -1,19 +1,58 @@
 name: pull_request
-on: [pull_request]
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   eslint:
     name: Run TS Project eslint
     runs-on: ubuntu-latest
-    strategy: &node-strategy
+    permissions:
+      contents: read
+      # lint-action reports results as check runs
+      checks: write
+
+    strategy:
       matrix:
         node: [24.x]
 
     steps:
+      - name: Check out TS Project Git repository
+        uses: actions/checkout@v7
+
+      - name: Init Nodejs
+        uses: MapColonies/shared-workflows/actions/init-npm@init-npm-v1
+        with:
+          node-version: ${{ matrix.node }}
+
       - name: Run TS Project linters
-        uses: MapColonies/shared-workflows/actions/eslint@eslint-v1.0.1
-        with: 
-          node_version: ${{ matrix.node }}
+        uses: wearerequired/lint-action@v3
+        with:
+          eslint: true
+          prettier: true
+          eslint_extensions: ts
+          tsc: true
+          continue_on_error: false
+
+  openapi-lint:
+    name: Run OpenAPI lint Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out TS Project Git repository
+        uses: actions/checkout@v7
+
+      - name: Init Nodejs
+        uses: MapColonies/shared-workflows/actions/init-npm@init-npm-v1
+
+      - name: Bundle the OpenAPI spec
+        run: npm run bundleOpenApi
+
+      - name: OpenAPI Lint Checks
+        run: npx @redocly/cli lint --format=github-actions bundledApi.yaml
 
   helm-lint:
     name: Run Helm lint Check
@@ -21,55 +60,53 @@ jobs:
 
     steps:
       - name: Check out TS Project Git repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Helm Lint Checks
         uses: MapColonies/shared-workflows/actions/helm-lint@helm-lint-v1
 
-  openapi-lint:
-    name: Run OpenAPI lint Check
+  security:
     runs-on: ubuntu-latest
-
-    strategy: *node-strategy
-
     steps:
-
-      - name: openapi-lint
-        uses: MapColonies/shared-workflows/actions/openapi-lint@openapi-lint-v1.0.0
-        with:
-          node_version: ${{ matrix.node }}
-          openapi_file: "./bundledApi.yaml"
-
+      - uses: actions/checkout@master
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@master
+        continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
   tests:
     name: Run Tests
     runs-on: ubuntu-latest
-
-    strategy: *node-strategy
-
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24.x]
+        postgis: ['postgis/postgis:14-3.3', 'postgis/postgis:15-3.3']
     steps:
-      - name: Check out TS Project Git repository
-        uses: actions/checkout@v6
-
+      - name: Check out Git repository
+        uses: actions/checkout@v7
 
       - name: Init Nodejs
         uses: MapColonies/shared-workflows/actions/init-npm@init-npm-v1
         with:
           node-version: ${{ matrix.node }}
 
+      # Testcontainers starts the database on the runner's Docker.
       - name: Run tests
         run: npm run test
+        env:
+          POSTGIS_IMAGE: ${{ matrix.postgis }}
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
-          name: Test Reporters ${{ matrix.node }}
-          path: ./reports/**
+          name: Test Reporters Node-${{ matrix.node }} ${{ strategy.job-index }}
+          path: reports/**
 
   build_docker_image:
     runs-on: ubuntu-latest
     steps:
       - name: Build and Push Docker image
-        uses: docker/build-push-action@v6
-
+        uses: docker/build-push-action@v7

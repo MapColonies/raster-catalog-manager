@@ -7,7 +7,6 @@ helm/chart.lock
 local
 #generated files
 bundledApi.yaml
-src/DAL/entity/generated.ts
 Schema
 
 # Logs
@@ -119,6 +118,4 @@ dist
 # TernJS port file
 .tern-port
 
-# Jest
-jest_html_reporters.html
 reports
