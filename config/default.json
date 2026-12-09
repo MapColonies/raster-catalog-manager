@@ -6,6 +6,7 @@
     "uiPath": "/api"
   },
   "telemetry": {
+    "metrics": {},
     "logger": {
       "level": "info",
       "prettyPrint": false,

@@ -24,6 +24,7 @@ export const registerExternalValues = async (options?: RegisterOptions): Promise
 
   const tracer = trace.getTracer(SERVICE_NAME);
   const metricsRegistry = new Registry();
+  configInstance.initializeMetrics(metricsRegistry);
   const pool = await createPool(getDbConfig(), logger);
 
   const dependencies: InjectionObject<unknown>[] = [
