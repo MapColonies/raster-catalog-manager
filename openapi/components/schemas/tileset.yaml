@@ -220,6 +220,7 @@ TilesetList:
   required:
     - items
     - numberReturned
+    - numberMatched
     - links
   properties:
     items:
@@ -228,5 +229,7 @@ TilesetList:
         $ref: '#/Tileset'
     numberReturned:
       $ref: './api.yaml#/NumberReturned'
+    numberMatched:
+      $ref: './api.yaml#/NumberMatchedNullable'
     links:
       $ref: './api.yaml#/PageLinks'

@@ -25,6 +25,7 @@ RevisionCollection:
     - type
     - features
     - numberReturned
+    - numberMatched
     - links
   properties:
     type:
@@ -37,6 +38,8 @@ RevisionCollection:
         $ref: '#/Revision'
     numberReturned:
       $ref: './api.yaml#/NumberReturned'
+    numberMatched:
+      $ref: './api.yaml#/NumberMatchedNullable'
     links:
       $ref: './api.yaml#/PageLinks'
 RevisionCreate:

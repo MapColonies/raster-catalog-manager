@@ -42,6 +42,7 @@ LinkList:
   required:
     - items
     - numberReturned
+    - numberMatched
     - links
   properties:
     items:
@@ -50,6 +51,8 @@ LinkList:
         $ref: '#/Link'
     numberReturned:
       $ref: './api.yaml#/NumberReturned'
+    numberMatched:
+      $ref: './api.yaml#/NumberMatchedNullable'
     links:
       $ref: './api.yaml#/PageLinks'
 LinkPatch:

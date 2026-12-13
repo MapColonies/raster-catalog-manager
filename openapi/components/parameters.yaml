@@ -43,6 +43,14 @@ Limit:
   description: Maximum number of items in the page
   schema:
     $ref: './schemas/api.yaml#/Limit'
+ShouldCount:
+  in: query
+  name: shouldCount
+  required: false
+  description: >-
+    Whether the response includes `numberMatched`, the number of items that match across all pages. The `next` link keeps this value.
+  schema:
+    $ref: './schemas/api.yaml#/ShouldCount'
 # --- filters ---
 IngestionCycleQuery:
   in: query

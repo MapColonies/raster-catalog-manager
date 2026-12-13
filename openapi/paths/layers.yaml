@@ -9,6 +9,7 @@ layers:
       - $ref: '../components/parameters.yaml#/ProductTypeQuery'
       - $ref: '../components/parameters.yaml#/ProductStatusQuery'
       - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/ShouldCount'
       - $ref: '../components/parameters.yaml#/Cursor'
     responses:
       '200':

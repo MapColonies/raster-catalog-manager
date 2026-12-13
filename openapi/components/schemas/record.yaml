@@ -26,6 +26,7 @@ RecordCollection:
     - type
     - features
     - numberReturned
+    - numberMatched
     - links
   properties:
     type:
@@ -38,6 +39,8 @@ RecordCollection:
         $ref: '#/Record'
     numberReturned:
       $ref: './api.yaml#/NumberReturned'
+    numberMatched:
+      $ref: './api.yaml#/NumberMatchedNullable'
     links:
       $ref: './api.yaml#/PageLinks'
 RecordCreate:
@@ -446,3 +449,5 @@ RecordSearch:
       $ref: './api.yaml#/Limit'
     cursor:
       $ref: './api.yaml#/Cursor'
+    shouldCount:
+      $ref: './api.yaml#/ShouldCount'

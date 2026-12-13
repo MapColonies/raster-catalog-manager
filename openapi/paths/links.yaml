@@ -8,6 +8,7 @@ links:
       - $ref: '../components/parameters.yaml#/LayerIdQuery'
       - $ref: '../components/parameters.yaml#/LinkTypeQuery'
       - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/ShouldCount'
       - $ref: '../components/parameters.yaml#/Cursor'
     responses:
       '200':

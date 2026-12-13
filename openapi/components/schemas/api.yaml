@@ -19,6 +19,11 @@ Limit:
   minimum: 1
   maximum: 1000
   default: 100
+NumberMatchedNullable:
+  description: Number of items that match the request across all pages. Null unless `shouldCount` is true.
+  type: integer
+  minimum: 0
+  nullable: true
 NumberReturned:
   description: Number of items in this page
   type: integer
@@ -59,3 +64,8 @@ PageLinks:
   type: array
   items:
     $ref: '#/PageLink'
+ShouldCount:
+  description: >-
+    Whether the response includes `numberMatched`, the number of items that match across all pages. The `next` link keeps this value.
+  type: boolean
+  default: false

@@ -13,6 +13,7 @@ revisions:
       - $ref: '../components/parameters.yaml#/RevisionStateQuery'
       - $ref: '../components/parameters.yaml#/IngestionCycleQuery'
       - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/ShouldCount'
       - $ref: '../components/parameters.yaml#/Cursor'
     responses:
       '200':
