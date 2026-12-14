@@ -14,13 +14,13 @@ tags:
   - name: records
     description: A layer as a GeoJSON Feature, with the fields of its current revision, its tilesets and its links
   - name: layers
-    description: A layer's identity and publication status
+    description: A layer's identity and publication status. __External clients should use the `/records` endpoints__.
   - name: revisions
-    description: Versions of a layer's metadata and footprint
+    description: Versions of a layer's metadata and footprint. __External clients should use the `/records` endpoints__.
   - name: tilesets
-    description: Where and how a layer's tiles are stored
+    description: Where and how a layer's tiles are stored. __External clients should use the `/records` endpoints__.
   - name: links
-    description: Service and document URLs of a layer
+    description: Service and document URLs of a layer. __External clients should use the `/records` endpoints__.
 paths:
   /records:
     $ref: './openapi/paths/records.yaml#/records'
