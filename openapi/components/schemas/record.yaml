@@ -313,9 +313,6 @@ RecordRevisionCreateProperties:
   description: >-
     The service sets the version to one above the highest major version in the layer's ingestion cycle that wasn't reverted, with minor version 0. Fields keep their values from the current revision except fields that are provided. With a provided `tilesets.displayPath`, the new revision is served from new tilesets with that display path, their other fields are copied from the current tilesets. Without it, the new revision is served from the current tilesets.
   required:
-    - productName
-    - classification
-    - regions
     - sensors
     - imagingTimeBeginUTC
     - imagingTimeEndUTC
@@ -326,24 +323,14 @@ RecordRevisionCreateProperties:
     - maxHorizontalAccuracyCE90
     - minHorizontalAccuracyCE90
   properties:
-    productName:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
-    productSubType:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductSubType'
     description:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Description'
-    producerName:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProducerName'
     classification:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
-    regions:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
     sensors:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
     keywords:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Keywords'
-    scale:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Scale'
     imagingTimeBeginUTC:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
     imagingTimeEndUTC:
