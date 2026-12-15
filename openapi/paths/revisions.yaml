@@ -26,7 +26,8 @@ revisions:
     operationId: createRevision
     summary: Create a revision
     description: >-
-      Creates a revision and makes it the layer's current revision. A deleted layer can't get new revisions.
+      Creates a revision and makes it the layer's current revision. The new revision is served from the same tilesets
+      as the revision that was current before it. A deleted layer can't get new revisions.
     tags:
       - revisions
     requestBody:
@@ -104,7 +105,7 @@ revision:
     summary: Delete a revision
     description: >-
       Permanently removes the revision. A layer's current revision, the revision it can roll back to, the first
-      revision of its current ingestion cycle, and a revision a tileset is valid from can't be removed. Revisions of a
+      revision of its current ingestion cycle, and the only revision a tileset is served from can't be removed. Revisions of a
       deleted layer can't be changed or removed.
     tags:
       - revisions

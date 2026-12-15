@@ -114,12 +114,6 @@ RevisionStateQuery:
   required: false
   schema:
     $ref: 'schemas/fields.yaml#/RevisionState'
-SinceRevisionIdQuery:
-  in: query
-  name: sinceRevisionId
-  required: false
-  schema:
-    $ref: './schemas/fields.yaml#/SinceRevisionId'
 StorageProviderQuery:
   in: query
   name: storageProvider

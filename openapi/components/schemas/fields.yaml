@@ -125,15 +125,14 @@ ScaleNullable:
   minimum: 0
   maximum: 100000000
   nullable: true
-SinceRevisionId:
-  description: >-
-    Revision from which the tileset is used. It serves that revision and later ones, until a tileset of the same storage provider replaces it.
-  type: string
-  format: uuid
 TilesetId:
   type: string
   format: uuid
   description: Tileset's identifier
+TilesetRevisionId:
+  type: string
+  format: uuid
+  description: Revision the tileset is served from. Default is the layer's current revision.
 UpscaleZoomLevelsNullable:
   description: Number of zoom levels above the highest stored one that are served by upscaling
   type: integer

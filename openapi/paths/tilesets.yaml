@@ -9,7 +9,6 @@ tilesets:
       - $ref: '../components/parameters.yaml#/LayerIdQuery'
       - $ref: '../components/parameters.yaml#/StorageProviderQuery'
       - $ref: '../components/parameters.yaml#/RevisionIdQuery'
-      - $ref: '../components/parameters.yaml#/SinceRevisionIdQuery'
       - $ref: '../components/parameters.yaml#/Limit'
       - $ref: '../components/parameters.yaml#/ShouldCount'
       - $ref: '../components/parameters.yaml#/Cursor'
