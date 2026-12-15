@@ -112,9 +112,12 @@ S3StorageParams:
   additionalProperties: false
   required:
     - bucket
+    - prefix
   properties:
     bucket:
       $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Bucket'
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Prefix'
   description: S3 storage parameters
 ScaleNullable:
   description: Layer's scale denominator
