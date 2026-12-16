@@ -1,3 +1,14 @@
+# Shared field set, merged into the schemas below with a YAML merge key (`<<: *name`).
+# It is not a schema. Nothing references it, and the bundled spec contains only the expanded schemas.
+x-recordLinkProperties: &recordLinkProperties
+  id:
+    $ref: './fields.yaml#/LinkId'
+  linkType:
+    $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
+  url:
+    $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
+  description:
+    $ref: './fields.yaml#/LinkDescriptionNullable'
 Link:
   type: object
   additionalProperties: false
@@ -9,16 +20,9 @@ Link:
     - url
     - description
   properties:
-    id:
-      $ref: './fields.yaml#/LinkId'
     layerId:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
-    linkType:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
-    url:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
-    description:
-      $ref: './fields.yaml#/LinkDescriptionNullable'
+    <<: *recordLinkProperties
 LinkCreate:
   type: object
   additionalProperties: false
@@ -67,6 +71,17 @@ LinkPatch:
       $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
     description:
       $ref: './fields.yaml#/LinkDescriptionNullable'
+RecordLink:
+  type: object
+  additionalProperties: false
+  description: A service or document URL of the record
+  required:
+    - id
+    - linkType
+    - url
+    - description
+  properties:
+    <<: *recordLinkProperties
 RecordLinkCreate:
   type: object
   additionalProperties: false
@@ -81,3 +96,13 @@ RecordLinkCreate:
       $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
     description:
       $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+RecordLinkSearch:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  description: Matches when one of the record's links matches all the given values.
+  properties:
+    linkType:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
+    url:
+      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'

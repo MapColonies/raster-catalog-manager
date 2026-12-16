@@ -284,11 +284,11 @@ RecordProperties:
       description: Tilesets the current revision is served from
       type: array
       items:
-        $ref: './tileset.yaml#/Tileset'
+        $ref: './tileset.yaml#/RecordTileset'
     links:
       type: array
       items:
-        $ref: './link.yaml#/Link'
+        $ref: './link.yaml#/RecordLink'
 RecordRevisionCreate:
   type: object
   additionalProperties: false
@@ -360,7 +360,7 @@ RecordSearch:
   type: object
   additionalProperties: false
   description: >-
-    A record matches when it matches every given value. Fields match by equality, and `productId` matches case-insensitively. Arrays (`regions`, `sensors`, `keywords`) match when they hold all the given items, in any order. `footprint` matches by geometric equality. `displayPath`, `tileOutputFormat` and `tileMimeFormat` match when any of the current revision's tilesets matches. An empty filter matches every record. `cursor` comes from the `next` link's body. Pass it unchanged, with the same filters. The last page has no `next` link.
+    A record matches when it matches every given value. Fields match by equality, and `productId` matches case-insensitively. Arrays (`regions`, `sensors`, `keywords`) match when they hold all the given items, in any order. `footprint` matches by geometric equality. `tilesets` matches when one of the current revision's tilesets matches all its given values, and `links` when one of the record's links does. An empty filter matches every record. `cursor` comes from the `next` link's body. Pass it unchanged, with the same filters. The last page has no `next` link.
   properties:
     id:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
@@ -426,12 +426,10 @@ RecordSearch:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
     footprint:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Footprint'
-    displayPath:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/DisplayPath'
-    tileOutputFormat:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileOutputFormat'
-    tileMimeFormat:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileMimeFormat'
+    tilesets:
+      $ref: './tileset.yaml#/RecordTilesetSearch'
+    links:
+      $ref: './link.yaml#/RecordLinkSearch'
     limit:
       $ref: './api.yaml#/Limit'
     cursor:

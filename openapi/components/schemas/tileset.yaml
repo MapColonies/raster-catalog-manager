@@ -19,11 +19,9 @@ x-tilesetCreateProperties: &tilesetCreateProperties
   revisionId:
     $ref: './fields.yaml#/TilesetRevisionId'
   <<: *recordTilesetCreateProperties
-x-tilesetProperties: &tilesetProperties
+x-recordTilesetProperties: &recordTilesetProperties
   id:
     $ref: './fields.yaml#/TilesetId'
-  layerId:
-    $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
   <<: *recordTilesetCreateProperties
   upscaleZoomLevels:
     $ref: './fields.yaml#/UpscaleZoomLevelsNullable'
@@ -31,6 +29,10 @@ x-tilesetProperties: &tilesetProperties
     $ref: './fields.yaml#/GridsNullable'
   storage:
     $ref: '#/TilesetStorage'
+x-tilesetProperties: &tilesetProperties
+  layerId:
+    $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+  <<: *recordTilesetProperties
 # --- read ---
 FsTilesetStorage:
   description: File system storage
@@ -204,6 +206,19 @@ TilesetStoragePatch:
     storageParams:
       $ref: '#/TilesetStorageParamsPatch'
 # --- record ---
+RecordTileset:
+  type: object
+  additionalProperties: false
+  description: Where and how the record's tiles are stored.
+  required:
+    - id
+    - displayPath
+    - tileMimeFormat
+    - tileOutputFormat
+    - upscaleZoomLevels
+    - grids
+  properties:
+    <<: *recordTilesetProperties
 RecordTilesetCreate:
   type: object
   additionalProperties: false
@@ -215,6 +230,26 @@ RecordTilesetCreate:
     - tileOutputFormat
   properties:
     <<: *recordTilesetCreateProperties
+RecordTilesetSearch:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  description: Matches when one of the current revision's tilesets matches all the given values.
+  properties:
+    displayPath:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/DisplayPath'
+    tileMimeFormat:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileMimeFormat'
+    tileOutputFormat:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileOutputFormat'
+    storage:
+      type: object
+      additionalProperties: false
+      required:
+        - storageProvider
+      properties:
+        storageProvider:
+          $ref: '../../../Schema/core/storage.yaml#/components/schemas/StorageProvider'
 TilesetList:
   type: object
   additionalProperties: false
