@@ -6,6 +6,7 @@ import type { Logger } from '@map-colonies/js-logger';
 import { container } from 'tsyringe';
 import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
 import { getApp } from './app';
+import { getTerminusOptions } from './terminusOptions';
 import { ConnectionManager } from './DAL/connectionManager';
 import { ConfigType } from './common/config';
 
@@ -17,9 +18,7 @@ async function main(): Promise<void> {
   const serverConfig = config.get('server');
   const port: number = serverConfig.port || DEFAULT_SERVER_PORT;
 
-  const stubHealthcheck = async (): Promise<void> => Promise.resolve();
-
-  const server = createTerminus(createServer(app), { healthChecks: { '/liveness': stubHealthcheck, onSignal: container.resolve('onSignal') } });
+  const server = createTerminus(createServer(app), getTerminusOptions(container));
   const dbConnectionManager = container.resolve(ConnectionManager);
   dbConnectionManager
     .init()
