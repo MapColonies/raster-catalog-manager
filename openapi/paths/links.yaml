@@ -94,7 +94,7 @@ link:
     operationId: deleteLink
     summary: Delete a link
     description: >-
-      Permanently removes the link. A deleted layer's links can't be created, changed or removed.
+      Permanently removes the link. The only link of a layer with revisions can't be removed. A deleted layer's links can't be created, changed or removed.
     tags:
       - links
     responses:

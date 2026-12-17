@@ -1,38 +1,32 @@
-# Shared field sets, merged into the schemas below with YAML merge keys (`<<: *name`).
-# They are not schemas; nothing references them, and the bundled spec contains only the expanded schemas.
-x-recordTilesetCreateProperties: &recordTilesetCreateProperties
-  displayPath:
-    $ref: '../../../Schema/core/tileset.yaml#/components/schemas/DisplayPath'
-  tileMimeFormat:
-    $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileMimeFormat'
-  tileOutputFormat:
-    $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileOutputFormat'
-  upscaleZoomLevels:
-    $ref: '../../../Schema/core/tileset.yaml#/components/schemas/UpscaleZoomLevels'
-  grids:
-    $ref: '../../../Schema/core/tileset.yaml#/components/schemas/Grids'
-  storage:
-    $ref: '#/TilesetStorageCreate'
-x-tilesetCreateProperties: &tilesetCreateProperties
-  layerId:
-    $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
-  revisionId:
-    $ref: './fields.yaml#/TilesetRevisionId'
-  <<: *recordTilesetCreateProperties
-x-recordTilesetProperties: &recordTilesetProperties
-  id:
-    $ref: './fields.yaml#/TilesetId'
-  <<: *recordTilesetCreateProperties
-  upscaleZoomLevels:
-    $ref: './fields.yaml#/UpscaleZoomLevelsNullable'
-  grids:
-    $ref: './fields.yaml#/GridsNullable'
-  storage:
-    $ref: '#/TilesetStorage'
-x-tilesetProperties: &tilesetProperties
-  layerId:
-    $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
-  <<: *recordTilesetProperties
+# --- shared field sets (C17b, C36) ---
+TilesetFields:
+  type: object
+  properties:
+    displayPath:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/DisplayPath'
+    tileMimeFormat:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileMimeFormat'
+    tileOutputFormat:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileOutputFormat'
+TilesetNullableFields:
+  type: object
+  properties:
+    upscaleZoomLevels:
+      anyOf:
+        - $ref: '../../../Schema/core/tileset.yaml#/components/schemas/UpscaleZoomLevels'
+        - type: 'null'
+    grids:
+      description: Tiling grids of the tileset. Null when not set, and the service serving the tiles uses its default grids.
+      anyOf:
+        - $ref: '../../../Schema/core/tileset.yaml#/components/schemas/Grids'
+        - type: 'null'
+TilesetOptionalFields:
+  type: object
+  properties:
+    upscaleZoomLevels:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/UpscaleZoomLevels'
+    grids:
+      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/Grids'
 # --- read ---
 FsTilesetStorage:
   description: File system storage
@@ -44,8 +38,7 @@ FsTilesetStorage:
   properties:
     storageProvider:
       type: string
-      enum:
-        - FS
+      const: FS
     storageParams:
       $ref: './fields.yaml#/FsStorageParams'
 RedisTilesetStorage:
@@ -58,8 +51,7 @@ RedisTilesetStorage:
   properties:
     storageProvider:
       type: string
-      enum:
-        - REDIS
+      const: REDIS
     storageParams:
       $ref: './fields.yaml#/RedisStorageParams'
 S3TilesetStorage:
@@ -72,13 +64,10 @@ S3TilesetStorage:
   properties:
     storageProvider:
       type: string
-      enum:
-        - S3
+      const: S3
     storageParams:
       $ref: './fields.yaml#/S3StorageParams'
 Tileset:
-  type: object
-  additionalProperties: false
   description: Where and how a layer's tiles are stored.
   required:
     - id
@@ -88,11 +77,22 @@ Tileset:
     - tileOutputFormat
     - upscaleZoomLevels
     - grids
-  properties:
-    <<: *tilesetProperties
+    - storage
+  allOf:
+    - $ref: '#/TilesetFields'
+    - $ref: '#/TilesetNullableFields'
+    - type: object
+      properties:
+        id:
+          $ref: './fields.yaml#/TilesetId'
+        layerId:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+        storage:
+          $ref: '#/TilesetStorage'
+  unevaluatedProperties: false
 TilesetStorage:
   description: >-
-    Where the tiles are stored. Absent when not set, and the service serving the tiles uses its default storage.
+    Where the tiles are stored.
   oneOf:
     - $ref: '#/FsTilesetStorage'
     - $ref: '#/S3TilesetStorage'
@@ -104,20 +104,6 @@ TilesetStorage:
       S3: '#/S3TilesetStorage'
       REDIS: '#/RedisTilesetStorage'
 # --- create ---
-FsTilesetStorageCreate:
-  description: File system storage
-  type: object
-  additionalProperties: false
-  required:
-    - storageProvider
-    - storageParams
-  properties:
-    storageProvider:
-      type: string
-      enum:
-        - FS
-    storageParams:
-      $ref: './fields.yaml#/FsStorageParams'
 RedisTilesetStorageCreate:
   description: Redis storage
   type: object
@@ -128,73 +114,61 @@ RedisTilesetStorageCreate:
   properties:
     storageProvider:
       type: string
-      enum:
-        - REDIS
+      const: REDIS
     storageParams:
       $ref: './fields.yaml#/RedisStorageParamsCreate'
-S3TilesetStorageCreate:
-  description: S3 storage
-  type: object
-  additionalProperties: false
-  required:
-    - storageProvider
-    - storageParams
-  properties:
-    storageProvider:
-      type: string
-      enum:
-        - S3
-    storageParams:
-      $ref: './fields.yaml#/S3StorageParams'
 TilesetCreate:
-  type: object
-  additionalProperties: false
   description: >-
-    A new tileset that the revision `revisionId` is served from. The revision must be one of the layer's revisions. A revision has at most one tileset per storage provider, and at most one without storage. A display path can't be used by another layer.
+    A new tileset that the revision `revisionId` is served from. The revision must be one of the layer's revisions. A revision has at most one tileset per storage provider. A display path can't be used by another layer.
   required:
     - layerId
     - displayPath
     - tileMimeFormat
     - tileOutputFormat
-  properties:
-    <<: *tilesetCreateProperties
+    - storage
+  allOf:
+    - $ref: '#/TilesetFields'
+    - $ref: '#/TilesetOptionalFields'
+    - type: object
+      properties:
+        layerId:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+        revisionId:
+          description: Revision the tileset is served from. Default is the layer's current revision.
+          $ref: './fields.yaml#/RevisionId'
+        storage:
+          $ref: '#/TilesetStorageCreate'
+  unevaluatedProperties: false
 TilesetStorageCreate:
-  description: Where the tiles are stored. When omitted, the service serving the tiles uses its default storage.
+  description: Where the tiles are stored.
   oneOf:
-    - $ref: '#/FsTilesetStorageCreate'
-    - $ref: '#/S3TilesetStorageCreate'
+    - $ref: '#/FsTilesetStorage'
+    - $ref: '#/S3TilesetStorage'
     - $ref: '#/RedisTilesetStorageCreate'
   discriminator:
     propertyName: storageProvider
     mapping:
-      FS: '#/FsTilesetStorageCreate'
-      S3: '#/S3TilesetStorageCreate'
+      FS: '#/FsTilesetStorage'
+      S3: '#/S3TilesetStorage'
       REDIS: '#/RedisTilesetStorageCreate'
 # --- patch ---
 TilesetPatch:
-  type: object
-  additionalProperties: false
-  minProperties: 1
   description: >-
-    `storage.storageProvider` is immutable, and storage can't be added to a tileset without storage. `storage.storageParams` holds parameters of the tileset's storage provider only, and merges into the current values. A tileset used by several revisions changes for all of them. A display path can't be used by another layer.
-  properties:
-    storage:
-      $ref: '#/TilesetStoragePatch'
-    displayPath:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/DisplayPath'
-    tileMimeFormat:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileMimeFormat'
-    tileOutputFormat:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileOutputFormat'
-    upscaleZoomLevels:
-      $ref: './fields.yaml#/UpscaleZoomLevelsNullable'
-    grids:
-      $ref: './fields.yaml#/GridsNullable'
+    `storage.storageProvider` is immutable. `storage.storageParams` holds parameters of the tileset's storage provider only, and merges into the current values. A tileset used by several revisions changes for all of them. A display path can't be used by another layer.
+  minProperties: 1
+  allOf:
+    - $ref: '#/TilesetFields'
+    - $ref: '#/TilesetNullableFields'
+    - type: object
+      properties:
+        storage:
+          $ref: '#/TilesetStoragePatch'
+  unevaluatedProperties: false
 TilesetStorageParamsPatch:
   description: Changes to the storage parameters of the tileset's storage provider
-  oneOf:
+  anyOf:
     - $ref: './fields.yaml#/FsStorageParams'
-    - $ref: './fields.yaml#/S3StorageParams'
+    - $ref: './fields.yaml#/S3StorageParamsPatch'
     - $ref: './fields.yaml#/RedisStorageParamsPatch'
 TilesetStoragePatch:
   type: object
@@ -207,8 +181,6 @@ TilesetStoragePatch:
       $ref: '#/TilesetStorageParamsPatch'
 # --- record ---
 RecordTileset:
-  type: object
-  additionalProperties: false
   description: Where and how the record's tiles are stored.
   required:
     - id
@@ -217,55 +189,61 @@ RecordTileset:
     - tileOutputFormat
     - upscaleZoomLevels
     - grids
-  properties:
-    <<: *recordTilesetProperties
+    - storage
+  allOf:
+    - $ref: '#/TilesetFields'
+    - $ref: '#/TilesetNullableFields'
+    - type: object
+      properties:
+        id:
+          $ref: './fields.yaml#/TilesetId'
+        storage:
+          $ref: '#/TilesetStorage'
+  unevaluatedProperties: false
 RecordTilesetCreate:
-  type: object
-  additionalProperties: false
   description: >-
-    A tileset of a new record. Storage providers are unique within a record, and at most one tileset has no storage. A display path can't be used by another layer.
+    A tileset of a new record. Storage providers are unique within a record. A display path can't be used by another layer.
   required:
     - displayPath
     - tileMimeFormat
     - tileOutputFormat
-  properties:
-    <<: *recordTilesetCreateProperties
-RecordTilesetSearch:
-  type: object
-  additionalProperties: false
-  minProperties: 1
-  description: Matches when one of the current revision's tilesets matches all the given values.
-  properties:
-    displayPath:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/DisplayPath'
-    tileMimeFormat:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileMimeFormat'
-    tileOutputFormat:
-      $ref: '../../../Schema/core/tileset.yaml#/components/schemas/TileOutputFormat'
-    storage:
-      type: object
-      additionalProperties: false
-      required:
-        - storageProvider
+    - storage
+  allOf:
+    - $ref: '#/TilesetFields'
+    - $ref: '#/TilesetOptionalFields'
+    - type: object
       properties:
-        storageProvider:
-          $ref: '../../../Schema/core/storage.yaml#/components/schemas/StorageProvider'
+        storage:
+          $ref: '#/TilesetStorageCreate'
+  unevaluatedProperties: false
+RecordTilesetSearch:
+  description: Matches when one of the current revision's tilesets matches all the given values.
+  minProperties: 1
+  allOf:
+    - $ref: '#/TilesetFields'
+    - type: object
+      properties:
+        storage:
+          type: object
+          additionalProperties: false
+          required:
+            - storageProvider
+          properties:
+            storageProvider:
+              $ref: '../../../Schema/core/storage.yaml#/components/schemas/StorageProvider'
+  unevaluatedProperties: false
 TilesetList:
-  type: object
-  additionalProperties: false
   required:
     - items
     - numberReturned
     - numberMatched
     - links
-  properties:
-    items:
-      type: array
-      items:
-        $ref: '#/Tileset'
-    numberReturned:
-      $ref: './api.yaml#/NumberReturned'
-    numberMatched:
-      $ref: './api.yaml#/NumberMatchedNullable'
-    links:
-      $ref: './api.yaml#/PageLinks'
+  allOf:
+    - $ref: './api.yaml#/PageFields'
+    - type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/Tileset'
+  unevaluatedProperties: false

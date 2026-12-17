@@ -1,6 +1,4 @@
 Layer:
-  type: object
-  additionalProperties: false
   description: A layer's identity and publication status
   required:
     - id
@@ -8,20 +6,14 @@ Layer:
     - productType
     - recordType
     - productStatus
-  properties:
-    id:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
-    productId:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductId'
-    productType:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductType'
-    recordType:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Type'
-    productStatus:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductStatus'
+  allOf:
+    - $ref: '#/LayerFields'
+    - type: object
+      properties:
+        id:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+  unevaluatedProperties: false
 LayerCreate:
-  type: object
-  additionalProperties: false
   description: >-
     A new layer. The provided `id` is used as the layer's identifier, and generated if omitted. The pair `productId` and `productType` is unique across layers, case-insensitively.
   required:
@@ -29,9 +21,16 @@ LayerCreate:
     - productType
     - recordType
     - productStatus
+  allOf:
+    - $ref: '#/LayerFields'
+    - type: object
+      properties:
+        id:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+  unevaluatedProperties: false
+LayerFields:
+  type: object
   properties:
-    id:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
     productId:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductId'
     productType:
@@ -41,24 +40,20 @@ LayerCreate:
     productStatus:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductStatus'
 LayerList:
-  type: object
-  additionalProperties: false
   required:
     - items
     - numberReturned
     - numberMatched
     - links
-  properties:
-    items:
-      type: array
-      items:
-        $ref: '#/Layer'
-    numberReturned:
-      $ref: './api.yaml#/NumberReturned'
-    numberMatched:
-      $ref: './api.yaml#/NumberMatchedNullable'
-    links:
-      $ref: './api.yaml#/PageLinks'
+  allOf:
+    - $ref: './api.yaml#/PageFields'
+    - type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/Layer'
+  unevaluatedProperties: false
 LayerPatch:
   type: object
   additionalProperties: false

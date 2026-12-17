@@ -19,15 +19,26 @@ Limit:
   minimum: 1
   maximum: 1000
   default: 100
-NumberMatchedNullable:
-  description: Number of items that match the request across all pages. Null unless `shouldCount` is true.
+NumberMatched:
+  description: Number of items that match the request across all pages
   type: integer
   minimum: 0
-  nullable: true
 NumberReturned:
   description: Number of items in this page
   type: integer
   minimum: 0
+PageFields:
+  type: object
+  properties:
+    numberReturned:
+      $ref: '#/NumberReturned'
+    numberMatched:
+      description: Number of items that match the request across all pages. Null unless `shouldCount` is true.
+      anyOf:
+        - $ref: '#/NumberMatched'
+        - type: 'null'
+    links:
+      $ref: '#/PageLinks'
 PageLink:
   type: object
   additionalProperties: false
@@ -46,18 +57,19 @@ PageLink:
       format: uri-reference
     rel:
       type: string
-      example: next
+      examples:
+        - next
     type:
       type: string
-      example: application/json
+      examples:
+        - application/json
     method:
       type: string
       enum:
         - GET
         - POST
     body:
-      type: object
-      nullable: true
+      type: [object, 'null']
       description: Request body to send when following the link (POST only)
 PageLinks:
   description: Links to related resources, such as the next page

@@ -101,7 +101,7 @@ tileset:
     summary: Delete a tileset
     description: >-
       Permanently removes the tileset. A tileset the current revision, or the revision it can roll back to, is served
-      from can't be removed. A deleted layer's tilesets can't be created, changed or removed.
+      from can't be removed, and neither can a revision's only tileset. A deleted layer's tilesets can't be created, changed or removed.
     tags:
       - tilesets
     responses:

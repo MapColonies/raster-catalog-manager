@@ -10,38 +10,32 @@ Revision:
   properties:
     type:
       type: string
-      enum:
-        - Feature
+      const: Feature
     id:
       $ref: './fields.yaml#/RevisionId'
     geometry:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Footprint'
+      $ref: './fields.yaml#/StrictFootprint'
     properties:
       $ref: '#/RevisionProperties'
 RevisionCollection:
-  type: object
-  additionalProperties: false
   required:
     - type
     - features
     - numberReturned
     - numberMatched
     - links
-  properties:
-    type:
-      type: string
-      enum:
-        - FeatureCollection
-    features:
-      type: array
-      items:
-        $ref: '#/Revision'
-    numberReturned:
-      $ref: './api.yaml#/NumberReturned'
-    numberMatched:
-      $ref: './api.yaml#/NumberMatchedNullable'
-    links:
-      $ref: './api.yaml#/PageLinks'
+  allOf:
+    - $ref: './api.yaml#/PageFields'
+    - type: object
+      properties:
+        type:
+          type: string
+          const: FeatureCollection
+        features:
+          type: array
+          items:
+            $ref: '#/Revision'
+  unevaluatedProperties: false
 RevisionCreate:
   type: object
   additionalProperties: false
@@ -54,15 +48,12 @@ RevisionCreate:
   properties:
     type:
       type: string
-      enum:
-        - Feature
+      const: Feature
     geometry:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Footprint'
+      $ref: './fields.yaml#/StrictFootprint'
     properties:
       $ref: '#/RevisionCreateProperties'
 RevisionCreateProperties:
-  type: object
-  additionalProperties: false
   description: >-
     `srs` defaults to 4326 and `srsName` to WGS84GEO. The service sets `ingestionDateUTC` and `updateDateUTC`. `imagingTimeBeginUTC` ≤ `imagingTimeEndUTC` ≤ now, `maxResolutionDeg` ≤ `minResolutionDeg`, `maxResolutionMeter` ≤ `minResolutionMeter` and `maxHorizontalAccuracyCE90` ≤ `minHorizontalAccuracyCE90`.
   required:
@@ -80,27 +71,40 @@ RevisionCreateProperties:
     - minResolutionMeter
     - maxHorizontalAccuracyCE90
     - minHorizontalAccuracyCE90
+  allOf:
+    - $ref: '#/RevisionMetadataFields'
+    - $ref: '#/RevisionMetadataOptionalFields'
+    - type: object
+      properties:
+        layerId:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+  unevaluatedProperties: false
+RevisionLifecycleFields:
+  type: object
   properties:
-    layerId:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    productVersionMajor:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMajor'
+    productVersionMinor:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMinor'
+    revisionState:
+      $ref: './fields.yaml#/RevisionState'
+    ingestionCycle:
+      $ref: './fields.yaml#/IngestionCycle'
+    ingestionDateUTC:
+      $ref: '../../../Schema/core/polygon-parts.yaml#/components/schemas/IngestionDateUTC'
+    updateDateUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/UpdateDateUTC'
+RevisionMetadataFields:
+  type: object
+  properties:
     productName:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
-    productSubType:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductSubType'
-    description:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Description'
-    producerName:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProducerName'
     classification:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
     regions:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
     sensors:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
-    keywords:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Keywords'
-    scale:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Scale'
     srs:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Srs'
     srsName:
@@ -123,6 +127,44 @@ RevisionCreateProperties:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
     minHorizontalAccuracyCE90:
       $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
+RevisionMetadataNullableFields:
+  type: object
+  properties:
+    productSubType:
+      anyOf:
+        - $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductSubType'
+        - type: 'null'
+    description:
+      anyOf:
+        - $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Description'
+        - type: 'null'
+    producerName:
+      description: Layer's producer name
+      anyOf:
+        - $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProducerName'
+        - type: 'null'
+    keywords:
+      anyOf:
+        - $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Keywords'
+        - type: 'null'
+    scale:
+      description: Layer's scale denominator
+      anyOf:
+        - $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Scale'
+        - type: 'null'
+RevisionMetadataOptionalFields:
+  type: object
+  properties:
+    productSubType:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductSubType'
+    description:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Description'
+    producerName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProducerName'
+    keywords:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Keywords'
+    scale:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Scale'
 RevisionPatch:
   type: object
   additionalProperties: false
@@ -133,49 +175,39 @@ RevisionPatch:
     properties:
       $ref: '#/RevisionPatchProperties'
 RevisionPatchProperties:
-  type: object
-  additionalProperties: false
-  minProperties: 1
   description: >-
     After the changes, `imagingTimeBeginUTC` ≤ `imagingTimeEndUTC` ≤ now, `maxResolutionDeg` ≤ `minResolutionDeg`, `maxResolutionMeter` ≤ `minResolutionMeter` and `maxHorizontalAccuracyCE90` ≤ `minHorizontalAccuracyCE90`.
-  properties:
-    productName:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
-    productSubType:
-      $ref: './fields.yaml#/ProductSubTypeNullable'
-    description:
-      $ref: './fields.yaml#/DescriptionNullable'
-    producerName:
-      $ref: './fields.yaml#/ProducerNameNullable'
-    classification:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
-    regions:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
-    sensors:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
-    keywords:
-      $ref: './fields.yaml#/KeywordsNullable'
-    scale:
-      $ref: './fields.yaml#/ScaleNullable'
-    imagingTimeBeginUTC:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
-    imagingTimeEndUTC:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeEndUTC'
-    maxResolutionDeg:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionDeg'
-    minResolutionDeg:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionDeg'
-    maxResolutionMeter:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionMeter'
-    minResolutionMeter:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionMeter'
-    maxHorizontalAccuracyCE90:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
-    minHorizontalAccuracyCE90:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
+  minProperties: 1
+  allOf:
+    - $ref: '#/RevisionMetadataNullableFields'
+    - type: object
+      properties:
+        productName:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
+        classification:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
+        regions:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
+        sensors:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
+        imagingTimeBeginUTC:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
+        imagingTimeEndUTC:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeEndUTC'
+        maxResolutionDeg:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionDeg'
+        minResolutionDeg:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionDeg'
+        maxResolutionMeter:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionMeter'
+        minResolutionMeter:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionMeter'
+        maxHorizontalAccuracyCE90:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
+        minHorizontalAccuracyCE90:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
+  unevaluatedProperties: false
 RevisionProperties:
-  type: object
-  additionalProperties: false
   required:
     - layerId
     - productVersionMajor
@@ -204,58 +236,12 @@ RevisionProperties:
     - minResolutionMeter
     - maxHorizontalAccuracyCE90
     - minHorizontalAccuracyCE90
-  properties:
-    layerId:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
-    productVersionMajor:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMajor'
-    productVersionMinor:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMinor'
-    revisionState:
-      $ref: './fields.yaml#/RevisionState'
-    ingestionCycle:
-      $ref: './fields.yaml#/IngestionCycle'
-    ingestionDateUTC:
-      $ref: '../../../Schema/core/polygon-parts.yaml#/components/schemas/IngestionDateUTC'
-    updateDateUTC:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/UpdateDateUTC'
-    productName:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
-    productSubType:
-      $ref: './fields.yaml#/ProductSubTypeNullable'
-    description:
-      $ref: './fields.yaml#/DescriptionNullable'
-    producerName:
-      $ref: './fields.yaml#/ProducerNameNullable'
-    classification:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
-    regions:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
-    sensors:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
-    keywords:
-      $ref: './fields.yaml#/KeywordsNullable'
-    scale:
-      $ref: './fields.yaml#/ScaleNullable'
-    srs:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Srs'
-    srsName:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/SrsName'
-    transparency:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Transparency'
-    imagingTimeBeginUTC:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
-    imagingTimeEndUTC:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeEndUTC'
-    maxResolutionDeg:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionDeg'
-    minResolutionDeg:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionDeg'
-    maxResolutionMeter:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionMeter'
-    minResolutionMeter:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionMeter'
-    maxHorizontalAccuracyCE90:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
-    minHorizontalAccuracyCE90:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
+  allOf:
+    - $ref: '#/RevisionLifecycleFields'
+    - $ref: '#/RevisionMetadataFields'
+    - $ref: '#/RevisionMetadataNullableFields'
+    - type: object
+      properties:
+        layerId:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+  unevaluatedProperties: false

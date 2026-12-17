@@ -1,17 +1,4 @@
-# Shared field set, merged into the schemas below with a YAML merge key (`<<: *name`).
-# It is not a schema. Nothing references it, and the bundled spec contains only the expanded schemas.
-x-recordLinkProperties: &recordLinkProperties
-  id:
-    $ref: './fields.yaml#/LinkId'
-  linkType:
-    $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
-  url:
-    $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
-  description:
-    $ref: './fields.yaml#/LinkDescriptionNullable'
 Link:
-  type: object
-  additionalProperties: false
   description: A service or document URL of a layer
   required:
     - id
@@ -19,90 +6,101 @@ Link:
     - linkType
     - url
     - description
-  properties:
-    layerId:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
-    <<: *recordLinkProperties
+  allOf:
+    - $ref: '#/LinkFields'
+    - type: object
+      properties:
+        id:
+          $ref: './fields.yaml#/LinkId'
+        layerId:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+        description:
+          anyOf:
+            - $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+            - type: 'null'
+  unevaluatedProperties: false
 LinkCreate:
-  type: object
-  additionalProperties: false
   description: URLs are unique within a layer, and a layer has at most one link of each type.
   required:
     - layerId
     - linkType
     - url
+  allOf:
+    - $ref: '#/LinkFields'
+    - type: object
+      properties:
+        layerId:
+          $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+        description:
+          $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+  unevaluatedProperties: false
+LinkFields:
+  type: object
   properties:
-    layerId:
-      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
     linkType:
       $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
     url:
       $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
-    description:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
 LinkList:
-  type: object
-  additionalProperties: false
   required:
     - items
     - numberReturned
     - numberMatched
     - links
-  properties:
-    items:
-      type: array
-      items:
-        $ref: '#/Link'
-    numberReturned:
-      $ref: './api.yaml#/NumberReturned'
-    numberMatched:
-      $ref: './api.yaml#/NumberMatchedNullable'
-    links:
-      $ref: './api.yaml#/PageLinks'
+  allOf:
+    - $ref: './api.yaml#/PageFields'
+    - type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/Link'
+  unevaluatedProperties: false
 LinkPatch:
-  type: object
-  additionalProperties: false
-  minProperties: 1
   description: URLs are unique within a layer, and a layer has at most one link of each type.
-  properties:
-    linkType:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
-    url:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
-    description:
-      $ref: './fields.yaml#/LinkDescriptionNullable'
+  minProperties: 1
+  allOf:
+    - $ref: '#/LinkFields'
+    - type: object
+      properties:
+        description:
+          anyOf:
+            - $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+            - type: 'null'
+  unevaluatedProperties: false
 RecordLink:
-  type: object
-  additionalProperties: false
   description: A service or document URL of the record
   required:
     - id
     - linkType
     - url
     - description
-  properties:
-    <<: *recordLinkProperties
+  allOf:
+    - $ref: '#/LinkFields'
+    - type: object
+      properties:
+        id:
+          $ref: './fields.yaml#/LinkId'
+        description:
+          anyOf:
+            - $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+            - type: 'null'
+  unevaluatedProperties: false
 RecordLinkCreate:
-  type: object
-  additionalProperties: false
   description: A link of a new record. URLs are unique within a record, and a record has at most one link of each type.
   required:
     - linkType
     - url
-  properties:
-    linkType:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
-    url:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
-    description:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+  allOf:
+    - $ref: '#/LinkFields'
+    - type: object
+      properties:
+        description:
+          $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkDescription'
+  unevaluatedProperties: false
 RecordLinkSearch:
-  type: object
-  additionalProperties: false
-  minProperties: 1
   description: Matches when one of the record's links matches all the given values.
-  properties:
-    linkType:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/LinkType'
-    url:
-      $ref: '../../../Schema/core/link.yaml#/components/schemas/Url'
+  minProperties: 1
+  allOf:
+    - $ref: '#/LinkFields'
+  unevaluatedProperties: false

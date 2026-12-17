@@ -53,6 +53,8 @@ recordsSearch:
         $ref: '../components/responses.yaml#/PayloadTooLarge'
       '415':
         $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
       '500':
         $ref: '../components/responses.yaml#/InternalServerError'
 record:
