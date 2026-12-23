@@ -1,0 +1,99 @@
+FsStorageParams:
+  type: object
+  additionalProperties: false
+  required:
+    - subPath
+  properties:
+    subPath:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/FsSubPath'
+  description: File system storage parameters
+IngestionCycle:
+  type: integer
+  minimum: 1
+  description: >-
+    Ingestion cycle the revision belongs to. A layer's first ingestion is cycle 1. Ingesting a deleted layer again starts the next cycle, with versions starting again at 1.0. A version is unique within its cycle.
+LinkId:
+  type: string
+  format: uuid
+  description: Link's identifier
+RedisStorageParams:
+  description: Redis storage parameters
+  type: object
+  additionalProperties: false
+  required:
+    - prefix
+    - ttl
+  properties:
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisPrefix'
+    ttl:
+      anyOf:
+        - $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisTtl'
+        - type: 'null'
+RedisStorageParamsCreate:
+  description: Redis storage parameters
+  type: object
+  additionalProperties: false
+  required:
+    - prefix
+  properties:
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisPrefix'
+    ttl:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisTtl'
+RedisStorageParamsPatch:
+  description: Changes to Redis storage parameters
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisPrefix'
+    ttl:
+      anyOf:
+        - $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisTtl'
+        - type: 'null'
+RevisionId:
+  type: string
+  format: uuid
+  description: Revision's identifier
+RevisionState:
+  type: string
+  enum:
+    - ACTIVE
+    - SUPERSEDED
+    - REVERTED
+    - DELETED
+  description: >-
+    Revision's state, set by the service. `ACTIVE`: the layer's current revision. `SUPERSEDED`: replaced by a later revision. `REVERTED`: undone by a rollback. `DELETED`: deleted when it was current.
+S3StorageParams:
+  type: object
+  additionalProperties: false
+  required:
+    - bucket
+    - prefix
+  properties:
+    bucket:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Bucket'
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Prefix'
+  description: S3 storage parameters
+S3StorageParamsPatch:
+  description: Changes to S3 storage parameters
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    bucket:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Bucket'
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Prefix'
+StrictFootprint:
+  description: Footprint, a GeoJSON Polygon or MultiPolygon
+  allOf:
+    - $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Footprint'
+  unevaluatedProperties: false
+TilesetId:
+  type: string
+  format: uuid
+  description: Tileset's identifier
