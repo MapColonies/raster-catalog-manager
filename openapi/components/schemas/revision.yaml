@@ -55,7 +55,7 @@ RevisionCreate:
       $ref: '#/RevisionCreateProperties'
 RevisionCreateProperties:
   description: >-
-    `srs` defaults to 4326 and `srsName` to WGS84GEO. The service sets `ingestionDateUTC` and `updateDateUTC`. `imagingTimeBeginUTC` ≤ `imagingTimeEndUTC` ≤ now, `maxResolutionDeg` ≤ `minResolutionDeg`, `maxResolutionMeter` ≤ `minResolutionMeter` and `maxHorizontalAccuracyCE90` ≤ `minHorizontalAccuracyCE90`.
+    `srs` defaults to 4326 and `srsName` to WGS84GEO. The service sets `ingestionDateUTC` and `updateDateUTC`. `imagingTimeBeginUTC` ≤ `imagingTimeEndUTC` ≤ now, `maxResolutionDeg` ≤ `minResolutionDeg`, `maxResolutionMeter` ≤ `minResolutionMeter` and `maxHorizontalAccuracyCE90` ≤ `minHorizontalAccuracyCE90`. The tilesets in `tilesetIds` belong to the layer, with at most one per storage provider.
   required:
     - layerId
     - productName
@@ -78,6 +78,14 @@ RevisionCreateProperties:
       properties:
         layerId:
           $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+        tilesetIds:
+          description: Tilesets the revision is served from. Default is the current revision's tilesets.
+          type: array
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+          items:
+            $ref: './fields.yaml#/TilesetId'
   unevaluatedProperties: false
 RevisionLifecycleFields:
   type: object

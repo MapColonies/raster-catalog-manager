@@ -26,9 +26,10 @@ revisions:
     operationId: createRevision
     summary: Create a revision
     description: >-
-      Creates a revision and makes it the layer's current revision. The new revision is served from the same tilesets
-      as the revision that was current before it. A layer's first revision needs at least one link. A deleted layer
-      can't get new revisions.
+      Creates a revision and makes it the layer's current revision. The revision is served from the tilesets in
+      `tilesetIds`, or from the current revision's tilesets when it's omitted. A layer's first revision needs
+      `tilesetIds`, and a layer gets its first revision only when it has at least one link. A deleted layer can't get
+      new revisions.
     tags:
       - revisions
     requestBody:

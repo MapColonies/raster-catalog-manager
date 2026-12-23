@@ -119,7 +119,7 @@ RedisTilesetStorageCreate:
       $ref: './fields.yaml#/RedisStorageParamsCreate'
 TilesetCreate:
   description: >-
-    A new tileset that the revision `revisionId` is served from. The revision must be one of the layer's revisions. A revision has at most one tileset per storage provider. A display path can't be used by another layer.
+    A new tileset of the layer. The revision in `revisionId` is served from it, and a revision has at most one tileset per storage provider. A given `revisionId` is one of the layer's revisions. A tileset of a layer without revisions is served from no revision until a revision lists it in `tilesetIds`. A display path can't be used by another layer.
   required:
     - layerId
     - displayPath
@@ -134,7 +134,7 @@ TilesetCreate:
         layerId:
           $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
         revisionId:
-          description: Revision the tileset is served from. Default is the layer's current revision.
+          description: Revision the tileset is served from. Default is the layer's current revision, or none when the layer has no revisions.
           $ref: './fields.yaml#/RevisionId'
         storage:
           $ref: '#/TilesetStorageCreate'
