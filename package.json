@@ -72,6 +72,7 @@
     "@map-colonies/eslint-plugin": "^2.0.0",
     "@map-colonies/openapi-express-types": "^1.0.0",
     "@map-colonies/openapi-generators": "^0.2.0",
+    "@map-colonies/openapi-supertest": "^1.0.0",
     "@map-colonies/prettier-config": "^1.0.0",
     "@map-colonies/tsconfig": "^2.0.0",
     "@redocly/cli": "^2.46.2",
