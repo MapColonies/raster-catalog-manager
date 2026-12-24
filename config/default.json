@@ -7,16 +7,16 @@
   },
   "telemetry": {
     "metrics": {},
+    "tracing": {
+      "isEnabled": false
+    },
+    "shared": {},
     "logger": {
       "level": "info",
       "prettyPrint": false,
       "opentelemetryOptions": {
         "enabled": false
       }
-    },
-    "shared": {},
-    "tracing": {
-      "isEnabled": false
     }
   },
   "server": {

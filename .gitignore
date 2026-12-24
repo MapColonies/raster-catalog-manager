@@ -1,11 +1,12 @@
-#local configs
+# Local configs
 config/*local*.json
 helm/certs
 helm/local
 helm/local.yaml
 helm/chart.lock
 local
-#generated files
+
+# Generated files
 bundledApi.yaml
 Schema
 
@@ -16,6 +17,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
+html
 
 # Development tools
 .idea
@@ -118,4 +120,6 @@ dist
 # TernJS port file
 .tern-port
 
+# Jest
+jest_html_reporters.html
 reports
