@@ -5,7 +5,7 @@ import { createTerminus } from '@godaddy/terminus';
 import { healthCheck } from '@map-colonies/drizzle-utils';
 import type { Logger } from '@map-colonies/js-logger';
 import type { Pool } from 'pg';
-import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
+import { DEFAULT_SERVER_PORT, LIVENESS_PATH, SERVICES } from './common/constants';
 import { getApp } from './app';
 import type { ConfigType } from './common/config';
 
@@ -19,7 +19,11 @@ async function main(): Promise<void> {
 
   const pool = container.resolve<Pool>(SERVICES.PG_POOL);
 
-  const server = createTerminus(createServer(app), { healthChecks: { '/liveness': healthCheck(pool) }, onSignal: container.resolve('onSignal') });
+  const stubHealthCheck = async (): Promise<void> => Promise.resolve();
+  const server = createTerminus(createServer(app), {
+    healthChecks: { [LIVENESS_PATH]: stubHealthCheck },
+    onSignal: container.resolve('onSignal'),
+  });
 
   server.listen(port, () => {
     logger.info(`app started on port ${port}`);

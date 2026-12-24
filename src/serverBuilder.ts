@@ -1,15 +1,16 @@
-import express, { json } from 'express';
-import compression from 'compression';
-import { OpenapiViewerRouter, OpenapiRouterConfig } from '@map-colonies/openapi-express-viewer';
 import { getErrorHandlerMiddleware } from '@map-colonies/error-express-handler';
-import { middleware as OpenApiMiddleware } from 'express-openapi-validator';
-import { inject, injectable } from 'tsyringe';
-import { Registry } from 'prom-client';
-import type { Logger } from '@map-colonies/js-logger';
 import { httpLogger } from '@map-colonies/express-access-log-middleware';
+import type { Logger } from '@map-colonies/js-logger';
+import { OpenapiRouterConfig, OpenapiViewerRouter } from '@map-colonies/openapi-express-viewer';
 import { collectMetricsExpressMiddleware } from '@map-colonies/prometheus';
+import compression from 'compression';
+import express, { json } from 'express';
+import { middleware as OpenApiMiddleware } from 'express-openapi-validator';
+import httpStatusCodes from 'http-status-codes';
+import { Registry } from 'prom-client';
+import { inject, injectable } from 'tsyringe';
 import type { ConfigType } from '@common/config';
-import { SERVICES } from './common/constants';
+import { LIVENESS_PATH, SERVICES } from './common/constants';
 
 @injectable()
 export class ServerBuilder {
@@ -24,6 +25,10 @@ export class ServerBuilder {
   }
 
   public build(): express.Application {
+    // terminus matches only the exact URL, so a query string or trailing slash lands here
+    this.serverInstance.get(LIVENESS_PATH, (_, res) => {
+      res.status(httpStatusCodes.OK).json({ status: 'ok' });
+    });
     this.registerPreRoutesMiddleware();
     this.buildRoutes();
     this.registerPostRoutesMiddleware();
