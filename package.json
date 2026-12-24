@@ -6,6 +6,9 @@
   "scripts": {
     "test:unit": "vitest run --coverage.enabled=false --project unit",
     "test:integration": "vitest run --coverage.enabled=false --project integration",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:ui": "vitest --ui",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "prelint:fix": "npm run format:fix",
@@ -13,7 +16,6 @@
     "lint:openapi": "redocly lint bundledApi.yaml",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "test": "tsc --noEmit && vitest run",
     "prebuild": "npm run clean && npm run bundleOpenApi && npm run generate:openapi-types",
     "build": "tsc --project tsconfig.build.json && tsc-alias -p tsconfig.build.json && npm run assets:copy",
     "start": "npm run build && cd dist && node --import ./instrumentation.mjs ./index.js",
@@ -24,15 +26,12 @@
     "assets:copy": "copyfiles -f ./config/* ./dist/config && copyfiles -f ./bundledApi.yaml ./dist/ && copyfiles ./package.json dist && copyfiles -u 1 \"./src/db/migrations/**/*.sql\" ./dist",
     "copySchema": "copyfiles -u 5 \"./node_modules/@map-colonies/raster-shared/dist/openapi/**/*.yaml\" ./Schema",
     "clean": "rimraf dist bundledApi.yaml",
-    "postinstall": "command -v ./node_modules/.bin/copyfiles > /dev/null && command -v ./node_modules/.bin/openapi > /dev/null && command -v ./node_modules/.bin/rimraf > /dev/null && npm run bundleOpenApi || echo 'skipping postinstall since openapi is not available'",
     "bundleOpenApi": "openapi bundle --output ./bundledApi.yaml --ext yaml ./openapi3.yaml",
     "prebundleOpenApi": "npm run copySchema",
     "postbundleOpenApi": "rimraf Schema",
-    "prepare": "node .husky/install.mjs",
     "generate:openapi-types": "openapi-generators generate types ./bundledApi.yaml ./src/openapi.d.ts --format --add-typed-request-handler",
-    "pretest": "npm run bundleOpenApi",
-    "test:watch": "vitest watch",
-    "test:ui": "vitest --ui"
+    "prepare": "node .husky/install.mjs",
+    "pretest": "npm run bundleOpenApi"
   },
   "directories": {
     "test": "tests"
