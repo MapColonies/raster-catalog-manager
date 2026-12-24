@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: raster-catalog-manager
+  description: Catalog service for managing raster layers
+  annotations:
+    github.com/project-slug: MapColonies/raster-catalog-manager
+  tags:
+    - nodejs
+    - typescript
+    - expressjs
+spec:
+  type: service
+  lifecycle: production
+  owner: Raster
+  system: Core

@@ -1,0 +1,117 @@
+tilesets:
+  get:
+    operationId: listTilesets
+    summary: List tilesets
+    description: Every tileset, including those that only earlier revisions are served from.
+    tags:
+      - tilesets
+    parameters:
+      - $ref: '../components/parameters.yaml#/LayerIdQuery'
+      - $ref: '../components/parameters.yaml#/StorageProviderQuery'
+      - $ref: '../components/parameters.yaml#/RevisionIdQuery'
+      - $ref: '../components/parameters.yaml#/SinceRevisionIdQuery'
+      - $ref: '../components/parameters.yaml#/Limit'
+      - $ref: '../components/parameters.yaml#/Cursor'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/TilesetList'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  post:
+    operationId: createTileset
+    summary: Create a tileset
+    description: >-
+      A deleted layer's tilesets can't be created, changed or removed.
+    tags:
+      - tilesets
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/tileset.yaml#/TilesetCreate'
+    responses:
+      '201':
+        $ref: '../components/responses.yaml#/TilesetCreated'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+tileset:
+  parameters:
+    - $ref: '../components/parameters.yaml#/TilesetIdPath'
+  get:
+    operationId: getTileset
+    summary: Get a tileset
+    tags:
+      - tilesets
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Tileset'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  patch:
+    operationId: updateTileset
+    summary: Update a tileset
+    description: >-
+      A deleted layer's tilesets can't be created, changed or removed.
+    tags:
+      - tilesets
+    requestBody:
+      required: true
+      content:
+        application/merge-patch+json:
+          schema:
+            $ref: '../components/schemas/tileset.yaml#/TilesetPatch'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Tileset'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  delete:
+    operationId: deleteTileset
+    summary: Delete a tileset
+    description: >-
+      Permanently removes the tileset. A tileset the current revision, or the revision it can roll back to, is served
+      from can't be removed. A deleted layer's tilesets can't be created, changed or removed.
+    tags:
+      - tilesets
+    responses:
+      '204':
+        $ref: '../components/responses.yaml#/NoContent'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'

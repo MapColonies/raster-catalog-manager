@@ -1,0 +1,61 @@
+Cursor:
+  description: Paging cursor, as given in a `next` link. Pass it unchanged. Its content is not part of the API.
+  type: string
+  minLength: 1
+ErrorMessage:
+  type: object
+  additionalProperties: false
+  required:
+    - message
+  properties:
+    message:
+      type: string
+    stacktrace:
+      type: string
+      description: Present only outside production.
+Limit:
+  description: Maximum number of items in the page
+  type: integer
+  minimum: 1
+  maximum: 1000
+  default: 100
+NumberReturned:
+  description: Number of items in this page
+  type: integer
+  minimum: 0
+PageLink:
+  type: object
+  additionalProperties: false
+  description: >-
+    A link to a related resource, such as the next page. `method` and `body` describe the request that follows
+    the link. `body` is null for GET.
+  required:
+    - href
+    - rel
+    - type
+    - method
+    - body
+  properties:
+    href:
+      type: string
+      format: uri-reference
+    rel:
+      type: string
+      example: next
+    type:
+      type: string
+      example: application/json
+    method:
+      type: string
+      enum:
+        - GET
+        - POST
+    body:
+      type: object
+      nullable: true
+      description: Request body to send when following the link (POST only)
+PageLinks:
+  description: Links to related resources, such as the next page
+  type: array
+  items:
+    $ref: '#/PageLink'

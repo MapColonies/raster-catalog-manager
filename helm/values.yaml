@@ -37,7 +37,7 @@ db:
   caFile: "caFile"
   caKey: "keyFile"
   certFile: "certFile"
-  schema: "RasterCatalogManager"
+  schema: "raster_catalog"
   logging: false
   secrets:
     useExternal: false

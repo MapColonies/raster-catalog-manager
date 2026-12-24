@@ -1,0 +1,164 @@
+records:
+  post:
+    operationId: createRecord
+    summary: Create a record
+    description: >-
+      Creates a layer with its first revision, version 1.0, as the current revision. If `productId` and `productType`
+      belong to a deleted layer, that layer is ingested again instead: it starts its next ingestion cycle from version
+      1.0, sets the provided tilesets, and its links are replaced by the given ones.
+    tags:
+      - records
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/record.yaml#/RecordCreate'
+    responses:
+      '201':
+        $ref: '../components/responses.yaml#/RecordCreated'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+recordsSearch:
+  post:
+    operationId: searchRecords
+    summary: Search records
+    description: >-
+      Records that match all the given values, in no particular order. Deleted layers match too. The `next` link,
+      requested with its `method` and `body`, returns the next page. Pages don't repeat or skip records.
+    tags:
+      - records
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/record.yaml#/RecordSearch'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/RecordCollection'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+record:
+  parameters:
+    - $ref: '../components/parameters.yaml#/LayerIdPath'
+  get:
+    operationId: getRecord
+    summary: Get a record
+    description: >-
+      The layer with its current revision, tilesets and links. The current revision isn't necessarily the highest
+      version, for example after a rollback. A deleted layer is returned with the revision that was current when it
+      was deleted. A layer without revisions is not found.
+    tags:
+      - records
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Record'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  patch:
+    operationId: updateRecord
+    summary: Update a record
+    description: >-
+      Changes to revision fields create a revision with the next minor version, which becomes the current revision.
+      It keeps the current revision's `ingestionDateUTC`. Changes to `productStatus` alone, or values equal to the
+      current ones, do not create a revision. A deleted layer can't be changed.
+    tags:
+      - records
+    requestBody:
+      required: true
+      content:
+        application/merge-patch+json:
+          schema:
+            $ref: '../components/schemas/record.yaml#/RecordPatch'
+    responses:
+      '200':
+        $ref: '../components/responses.yaml#/Record'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+  delete:
+    operationId: deleteRecord
+    summary: Delete a record
+    description: >-
+      Marks the layer as deleted. It stays readable and searchable, can't be changed, and can be ingested again with
+      `POST /records`. A published layer can't be deleted.
+    tags:
+      - records
+    responses:
+      '204':
+        $ref: '../components/responses.yaml#/NoContent'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'
+recordRevisions:
+  parameters:
+    - $ref: '../components/parameters.yaml#/LayerIdPath'
+  post:
+    operationId: createRecordRevision
+    summary: Create a record revision
+    description: >-
+      Creates a revision with the next major version and makes it the record's current revision. The record's links
+      are unchanged. With a new `displayPath`, the new revision is served from new tilesets, and earlier revisions keep
+      theirs. A deleted layer can't get new revisions.
+    tags:
+      - records
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/record.yaml#/RecordRevisionCreate'
+    responses:
+      '201':
+        $ref: '../components/responses.yaml#/RevisionCreated'
+      '400':
+        $ref: '../components/responses.yaml#/BadRequest'
+      '404':
+        $ref: '../components/responses.yaml#/NotFound'
+      '409':
+        $ref: '../components/responses.yaml#/Conflict'
+      '413':
+        $ref: '../components/responses.yaml#/PayloadTooLarge'
+      '415':
+        $ref: '../components/responses.yaml#/UnsupportedMediaType'
+      '422':
+        $ref: '../components/responses.yaml#/UnprocessableEntity'
+      '500':
+        $ref: '../components/responses.yaml#/InternalServerError'

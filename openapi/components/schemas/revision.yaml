@@ -1,0 +1,258 @@
+Revision:
+  type: object
+  additionalProperties: false
+  description: A version of a layer's metadata, as a GeoJSON Feature whose geometry is the footprint
+  required:
+    - type
+    - id
+    - geometry
+    - properties
+  properties:
+    type:
+      type: string
+      enum:
+        - Feature
+    id:
+      $ref: './fields.yaml#/RevisionId'
+    geometry:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Footprint'
+    properties:
+      $ref: '#/RevisionProperties'
+RevisionCollection:
+  type: object
+  additionalProperties: false
+  required:
+    - type
+    - features
+    - numberReturned
+    - links
+  properties:
+    type:
+      type: string
+      enum:
+        - FeatureCollection
+    features:
+      type: array
+      items:
+        $ref: '#/Revision'
+    numberReturned:
+      $ref: './api.yaml#/NumberReturned'
+    links:
+      $ref: './api.yaml#/PageLinks'
+RevisionCreate:
+  type: object
+  additionalProperties: false
+  description: >-
+    A revision of an existing layer. The footprint is a valid Polygon or MultiPolygon. The service sets the version: 1.0 for the layer's first revision, otherwise one above the highest major version in the layer's ingestion cycle that wasn't reverted, with minor version 0.
+  required:
+    - type
+    - geometry
+    - properties
+  properties:
+    type:
+      type: string
+      enum:
+        - Feature
+    geometry:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Footprint'
+    properties:
+      $ref: '#/RevisionCreateProperties'
+RevisionCreateProperties:
+  type: object
+  additionalProperties: false
+  description: >-
+    `srs` defaults to 4326 and `srsName` to WGS84GEO. The service sets `ingestionDateUTC` and `updateDateUTC`. `imagingTimeBeginUTC` ≤ `imagingTimeEndUTC` ≤ now, `maxResolutionDeg` ≤ `minResolutionDeg`, `maxResolutionMeter` ≤ `minResolutionMeter` and `maxHorizontalAccuracyCE90` ≤ `minHorizontalAccuracyCE90`.
+  required:
+    - layerId
+    - productName
+    - classification
+    - regions
+    - sensors
+    - transparency
+    - imagingTimeBeginUTC
+    - imagingTimeEndUTC
+    - maxResolutionDeg
+    - minResolutionDeg
+    - maxResolutionMeter
+    - minResolutionMeter
+    - maxHorizontalAccuracyCE90
+    - minHorizontalAccuracyCE90
+  properties:
+    layerId:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    productName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
+    productSubType:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductSubType'
+    description:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Description'
+    producerName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProducerName'
+    classification:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
+    regions:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
+    sensors:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
+    keywords:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Keywords'
+    scale:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Scale'
+    srs:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Srs'
+    srsName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/SrsName'
+    transparency:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Transparency'
+    imagingTimeBeginUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
+    imagingTimeEndUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeEndUTC'
+    maxResolutionDeg:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionDeg'
+    minResolutionDeg:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionDeg'
+    maxResolutionMeter:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionMeter'
+    minResolutionMeter:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionMeter'
+    maxHorizontalAccuracyCE90:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
+    minHorizontalAccuracyCE90:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
+RevisionPatch:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  description: >-
+    Changes to a revision, as a JSON Merge Patch.
+  properties:
+    properties:
+      $ref: '#/RevisionPatchProperties'
+RevisionPatchProperties:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  description: >-
+    After the changes, `imagingTimeBeginUTC` ≤ `imagingTimeEndUTC` ≤ now, `maxResolutionDeg` ≤ `minResolutionDeg`, `maxResolutionMeter` ≤ `minResolutionMeter` and `maxHorizontalAccuracyCE90` ≤ `minHorizontalAccuracyCE90`.
+  properties:
+    productName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
+    productSubType:
+      $ref: './fields.yaml#/ProductSubTypeNullable'
+    description:
+      $ref: './fields.yaml#/DescriptionNullable'
+    producerName:
+      $ref: './fields.yaml#/ProducerNameNullable'
+    classification:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
+    regions:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
+    sensors:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
+    keywords:
+      $ref: './fields.yaml#/KeywordsNullable'
+    scale:
+      $ref: './fields.yaml#/ScaleNullable'
+    imagingTimeBeginUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
+    imagingTimeEndUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeEndUTC'
+    maxResolutionDeg:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionDeg'
+    minResolutionDeg:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionDeg'
+    maxResolutionMeter:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionMeter'
+    minResolutionMeter:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionMeter'
+    maxHorizontalAccuracyCE90:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
+    minHorizontalAccuracyCE90:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'
+RevisionProperties:
+  type: object
+  additionalProperties: false
+  required:
+    - layerId
+    - productVersionMajor
+    - productVersionMinor
+    - revisionState
+    - ingestionCycle
+    - ingestionDateUTC
+    - updateDateUTC
+    - productName
+    - productSubType
+    - description
+    - producerName
+    - classification
+    - regions
+    - sensors
+    - keywords
+    - scale
+    - srs
+    - srsName
+    - transparency
+    - imagingTimeBeginUTC
+    - imagingTimeEndUTC
+    - maxResolutionDeg
+    - minResolutionDeg
+    - maxResolutionMeter
+    - minResolutionMeter
+    - maxHorizontalAccuracyCE90
+    - minHorizontalAccuracyCE90
+  properties:
+    layerId:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    productVersionMajor:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMajor'
+    productVersionMinor:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMinor'
+    revisionState:
+      $ref: './fields.yaml#/RevisionState'
+    ingestionCycle:
+      $ref: './fields.yaml#/IngestionCycle'
+    ingestionDateUTC:
+      $ref: '../../../Schema/core/polygon-parts.yaml#/components/schemas/IngestionDateUTC'
+    updateDateUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/UpdateDateUTC'
+    productName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductName'
+    productSubType:
+      $ref: './fields.yaml#/ProductSubTypeNullable'
+    description:
+      $ref: './fields.yaml#/DescriptionNullable'
+    producerName:
+      $ref: './fields.yaml#/ProducerNameNullable'
+    classification:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Classification'
+    regions:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Regions'
+    sensors:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Sensors'
+    keywords:
+      $ref: './fields.yaml#/KeywordsNullable'
+    scale:
+      $ref: './fields.yaml#/ScaleNullable'
+    srs:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Srs'
+    srsName:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/SrsName'
+    transparency:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Transparency'
+    imagingTimeBeginUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeBeginUTC'
+    imagingTimeEndUTC:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ImagingTimeEndUTC'
+    maxResolutionDeg:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionDeg'
+    minResolutionDeg:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionDeg'
+    maxResolutionMeter:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxResolutionMeter'
+    minResolutionMeter:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinResolutionMeter'
+    maxHorizontalAccuracyCE90:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MaxHorizontalAccuracyCE90'
+    minHorizontalAccuracyCE90:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/MinHorizontalAccuracyCE90'

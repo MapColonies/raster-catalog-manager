@@ -1,0 +1,139 @@
+# `*Nullable` variants exist because OpenAPI 3.0 ignores `nullable` next to `$ref`.
+DescriptionNullable:
+  description: Layer's description
+  type: string
+  nullable: true
+FsStorageParams:
+  type: object
+  additionalProperties: false
+  required:
+    - subPath
+  properties:
+    subPath:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/FsSubPath'
+  description: File system storage parameters
+GridsNullable:
+  description: >-
+    Tiling grids of the tileset. Null when not set, and the service serving the tiles uses its default grids.
+  type: array
+  nullable: true
+  minItems: 1
+  items:
+    $ref: '../../../Schema/core/tileset.yaml#/components/schemas/Grid'
+IngestionCycle:
+  type: integer
+  minimum: 1
+  description: >-
+    Ingestion cycle the revision belongs to. A layer's first ingestion is cycle 1. Ingesting a deleted layer again starts the next cycle, with versions starting again at 1.0. A version is unique within its cycle.
+Keyword:
+  description: Keyword
+  type: string
+  minLength: 1
+KeywordsNullable:
+  description: Layer's keywords
+  type: array
+  items:
+    $ref: '#/Keyword'
+  nullable: true
+LinkDescriptionNullable:
+  description: Link's description
+  type: string
+  nullable: true
+  example: WMTS capabilities
+LinkId:
+  type: string
+  format: uuid
+  description: Link's identifier
+ProducerNameNullable:
+  description: Layer's producer name
+  type: string
+  minLength: 1
+  nullable: true
+ProductSubTypeNullable:
+  description: Layer's sub type
+  type: string
+  minLength: 1
+  nullable: true
+RedisStorageParams:
+  description: Redis storage parameters
+  type: object
+  additionalProperties: false
+  required:
+    - prefix
+    - ttl
+  properties:
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisPrefix'
+    ttl:
+      $ref: '#/RedisTtlNullable'
+RedisStorageParamsCreate:
+  description: Redis storage parameters
+  type: object
+  additionalProperties: false
+  required:
+    - prefix
+  properties:
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisPrefix'
+    ttl:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisTtl'
+RedisStorageParamsPatch:
+  description: Changes to Redis storage parameters
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    prefix:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/RedisPrefix'
+    ttl:
+      $ref: '#/RedisTtlNullable'
+RedisTtlNullable:
+  description: Time to live, in seconds
+  type: integer
+  format: int32
+  minimum: 0
+  nullable: true
+  example: 86400
+RevisionId:
+  type: string
+  format: uuid
+  description: Revision's identifier
+RevisionState:
+  type: string
+  enum:
+    - ACTIVE
+    - SUPERSEDED
+    - REVERTED
+    - DELETED
+  description: >-
+    Revision's state, set by the service. `ACTIVE`: the layer's current revision. `SUPERSEDED`: replaced by a later revision. `REVERTED`: undone by a rollback. `DELETED`: deleted when it was current.
+S3StorageParams:
+  type: object
+  additionalProperties: false
+  required:
+    - bucket
+  properties:
+    bucket:
+      $ref: '../../../Schema/core/storage.yaml#/components/schemas/S3Bucket'
+  description: S3 storage parameters
+ScaleNullable:
+  description: Layer's scale denominator
+  type: integer
+  minimum: 0
+  maximum: 100000000
+  nullable: true
+SinceRevisionId:
+  description: >-
+    Revision from which the tileset is used. It serves that revision and later ones, until a tileset of the same storage provider replaces it.
+  type: string
+  format: uuid
+TilesetId:
+  type: string
+  format: uuid
+  description: Tileset's identifier
+UpscaleZoomLevelsNullable:
+  description: Number of zoom levels above the highest stored one that are served by upscaling
+  type: integer
+  minimum: 0
+  maximum: 22
+  nullable: true

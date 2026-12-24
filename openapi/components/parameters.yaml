@@ -1,0 +1,120 @@
+# --- path ---
+LayerIdPath:
+  in: path
+  name: layerId
+  required: true
+  description: Layer's identifier
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+LinkIdPath:
+  in: path
+  name: linkId
+  required: true
+  description: Link's identifier
+  schema:
+    $ref: 'schemas/fields.yaml#/LinkId'
+RevisionIdPath:
+  in: path
+  name: revisionId
+  required: true
+  description: Revision's identifier
+  schema:
+    $ref: 'schemas/fields.yaml#/RevisionId'
+TilesetIdPath:
+  in: path
+  name: tilesetId
+  required: true
+  description: Tileset's identifier
+  schema:
+    $ref: 'schemas/fields.yaml#/TilesetId'
+# --- paging ---
+Cursor:
+  in: query
+  name: cursor
+  required: false
+  description: >-
+    Paging cursor, as given in a `next` link. Pass it unchanged. Its content is not part of the API. Valid only with the filters and sort it was issued for. The last page has no `next` link.
+  schema:
+    $ref: './schemas/api.yaml#/Cursor'
+Limit:
+  in: query
+  name: limit
+  required: false
+  description: Maximum number of items in the page
+  schema:
+    $ref: './schemas/api.yaml#/Limit'
+# --- filters ---
+IngestionCycleQuery:
+  in: query
+  name: ingestionCycle
+  required: false
+  schema:
+    $ref: 'schemas/fields.yaml#/IngestionCycle'
+LayerIdQuery:
+  in: query
+  name: layerId
+  required: false
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+LinkTypeQuery:
+  in: query
+  name: linkType
+  required: false
+  schema:
+    $ref: '../../Schema/core/link.yaml#/components/schemas/LinkType'
+ProductIdQuery:
+  in: query
+  name: productId
+  required: false
+  description: Matched case-insensitively
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/ProductId'
+ProductStatusQuery:
+  in: query
+  name: productStatus
+  required: false
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/ProductStatus'
+ProductTypeQuery:
+  in: query
+  name: productType
+  required: false
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/ProductType'
+ProductVersionMajorQuery:
+  in: query
+  name: productVersionMajor
+  required: false
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMajor'
+ProductVersionMinorQuery:
+  in: query
+  name: productVersionMinor
+  required: false
+  schema:
+    $ref: '../../Schema/core/layer-metadata.yaml#/components/schemas/ProductVersionMinor'
+RevisionIdQuery:
+  in: query
+  name: revisionId
+  required: false
+  description: Tilesets the revision is served from
+  schema:
+    $ref: 'schemas/fields.yaml#/RevisionId'
+RevisionStateQuery:
+  in: query
+  name: revisionState
+  required: false
+  schema:
+    $ref: 'schemas/fields.yaml#/RevisionState'
+SinceRevisionIdQuery:
+  in: query
+  name: sinceRevisionId
+  required: false
+  schema:
+    $ref: './schemas/fields.yaml#/SinceRevisionId'
+StorageProviderQuery:
+  in: query
+  name: storageProvider
+  required: false
+  schema:
+    $ref: '../../Schema/core/storage.yaml#/components/schemas/StorageProvider'

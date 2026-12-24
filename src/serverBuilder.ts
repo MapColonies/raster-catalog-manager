@@ -1,17 +1,16 @@
-import express, { Router } from 'express';
-import bodyParser from 'body-parser';
-import compression from 'compression';
-import { OpenapiViewerRouter, OpenapiRouterConfig } from '@map-colonies/openapi-express-viewer';
 import { getErrorHandlerMiddleware } from '@map-colonies/error-express-handler';
-import { middleware as OpenApiMiddleware } from 'express-openapi-validator';
-import { inject, injectable } from 'tsyringe';
-import { Registry } from 'prom-client';
-import type { Logger } from '@map-colonies/js-logger';
 import { httpLogger } from '@map-colonies/express-access-log-middleware';
+import type { Logger } from '@map-colonies/js-logger';
+import { OpenapiRouterConfig, OpenapiViewerRouter } from '@map-colonies/openapi-express-viewer';
 import { collectMetricsExpressMiddleware } from '@map-colonies/prometheus';
+import compression from 'compression';
+import express, { json } from 'express';
+import { middleware as OpenApiMiddleware } from 'express-openapi-validator';
+import httpStatusCodes from 'http-status-codes';
+import { Registry } from 'prom-client';
+import { inject, injectable } from 'tsyringe';
 import type { ConfigType } from '@common/config';
-import { SERVICES } from './common/constants';
-import { RECORD_ROUTER_SYMBOL } from './records/routes/recordRouter';
+import { LIVENESS_PATH, SERVICES } from './common/constants';
 
 @injectable()
 export class ServerBuilder {
@@ -20,13 +19,16 @@ export class ServerBuilder {
   public constructor(
     @inject(SERVICES.CONFIG) private readonly config: ConfigType,
     @inject(SERVICES.LOGGER) private readonly logger: Logger,
-    @inject(SERVICES.METRICS) private readonly metricsRegistry: Registry,
-    @inject(RECORD_ROUTER_SYMBOL) private readonly recordRouter: Router
+    @inject(SERVICES.METRICS) private readonly metricsRegistry: Registry
   ) {
     this.serverInstance = express();
   }
 
   public build(): express.Application {
+    // terminus matches only the exact URL, so a query string or trailing slash lands here
+    this.serverInstance.get(LIVENESS_PATH, (_, res) => {
+      res.status(httpStatusCodes.OK).json({ status: 'ok' });
+    });
     this.registerPreRoutesMiddleware();
     this.buildRoutes();
     this.registerPostRoutesMiddleware();
@@ -44,19 +46,18 @@ export class ServerBuilder {
   }
 
   private buildRoutes(): void {
-    this.serverInstance.use('/records', this.recordRouter);
     this.buildDocsRoutes();
   }
 
   private registerPreRoutesMiddleware(): void {
     this.serverInstance.use(collectMetricsExpressMiddleware({ registry: this.metricsRegistry }));
-    this.serverInstance.use(httpLogger({ logger: this.logger }));
+    this.serverInstance.use(httpLogger({ logger: this.logger, ignorePaths: ['/metrics'] }));
 
     if (this.config.get('server.response.compression.enabled')) {
       this.serverInstance.use(compression(this.config.get('server.response.compression.options') as unknown as compression.CompressionFilter));
     }
 
-    this.serverInstance.use(bodyParser.json(this.config.get('server.request.payload')));
+    this.serverInstance.use(json(this.config.get('server.request.payload')));
 
     const ignorePathRegex = new RegExp(`^${this.config.get('openapiConfig.basePath')}/.*`, 'i');
     const apiSpecPath = this.config.get('openapiConfig.filePath');

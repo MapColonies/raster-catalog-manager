@@ -1,0 +1,66 @@
+Layer:
+  type: object
+  additionalProperties: false
+  description: A layer's identity and publication status
+  required:
+    - id
+    - productId
+    - productType
+    - recordType
+    - productStatus
+  properties:
+    id:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    productId:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductId'
+    productType:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductType'
+    recordType:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Type'
+    productStatus:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductStatus'
+LayerCreate:
+  type: object
+  additionalProperties: false
+  description: >-
+    A new layer. The provided `id` is used as the layer's identifier, and generated if omitted. The pair `productId` and `productType` is unique across layers, case-insensitively.
+  required:
+    - productId
+    - productType
+    - recordType
+    - productStatus
+  properties:
+    id:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/LayerId'
+    productId:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductId'
+    productType:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductType'
+    recordType:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/Type'
+    productStatus:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductStatus'
+LayerList:
+  type: object
+  additionalProperties: false
+  required:
+    - items
+    - numberReturned
+    - links
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Layer'
+    numberReturned:
+      $ref: './api.yaml#/NumberReturned'
+    links:
+      $ref: './api.yaml#/PageLinks'
+LayerPatch:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  description: '`productId` and `productType` are immutable.'
+  properties:
+    productStatus:
+      $ref: '../../../Schema/core/layer-metadata.yaml#/components/schemas/ProductStatus'
